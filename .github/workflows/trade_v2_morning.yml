@@ -1,0 +1,40 @@
+name: Bot v2 - morning entries
+
+on:
+  schedule:
+    # 14:20 UTC = 9:20 AM New York (standard time). From Mar 14, 2027 change to "20 13 * * 1-5".
+    - cron: "20 14 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-v2-morning
+  cancel-in-progress: false
+
+jobs:
+  morning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Run bot v2 (morning)
+        env:
+          APCA_V2_KEY_ID: ${{ secrets.APCA_V2_KEY_ID }}
+          APCA_V2_SECRET_KEY: ${{ secrets.APCA_V2_SECRET_KEY }}
+        run: python bot_v2.py --morning
+      - name: Save logs to the repo
+        if: always()
+        run: |
+          git config user.name "gap-bot"
+          git config user.email "gap-bot@users.noreply.github.com"
+          git add logs_v2 || true
+          git commit -m "v2 morning logs $(date -u +%Y-%m-%d)" || echo "No new logs"
+          git pull --rebase || true
+          git push || echo "Push failed"
