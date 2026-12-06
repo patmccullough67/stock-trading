@@ -41,4 +41,5 @@ jobs:
           git config user.email "gap-bot@users.noreply.github.com"
           git add logs || true
           git commit -m "Trading logs $(date -u +%Y-%m-%d)" || echo "No new logs"
+          git pull --rebase || true
           git push || echo "Push failed"
