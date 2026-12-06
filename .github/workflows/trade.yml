@@ -1,0 +1,44 @@
+name: Gap-and-Go paper bot
+
+on:
+  schedule:
+    # 14:20 UTC = 9:20 AM New York during standard time (Nov to early March).
+    # When daylight saving starts (Sun Mar 14, 2027), change to "20 13 * * 1-5".
+    - cron: "20 14 * * 1-5"
+  workflow_dispatch: {}        # lets you start it by hand from the Actions tab
+
+permissions:
+  contents: write              # needed to save the logs back into the repo
+
+concurrency:
+  group: gap-bot
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python bot.py
+
+      - name: Save logs to the repo
+        if: always()
+        run: |
+          git config user.name "gap-bot"
+          git config user.email "gap-bot@users.noreply.github.com"
+          git add logs || true
+          git commit -m "Trading logs $(date -u +%Y-%m-%d)" || echo "No new logs"
+          git push || echo "Push failed"
