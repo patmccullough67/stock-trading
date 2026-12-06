@@ -1,0 +1,197 @@
+"""
+Shadow logging: records extra evidence next to each bot's trades WITHOUT changing them.
+
+What it logs (all in the bot's own log folder):
+  shadow_news.csv    For every watchlist stock: how many news headlines appeared since the
+                     previous close (up to 9:35 ET), an AI grade of the news (real catalyst vs hype),
+                     the catalyst type, expected direction, confidence, and whether the stock was
+                     shortable that morning. Headline text itself is not stored.
+  shadow_breaks.csv  (v2) For every watchlist stock: when the first breakout of the 5-minute high
+                     came, what it would have earned held to 3:50 PM, whether it failed within
+                     15 minutes, and what a second-break entry would have earned instead.
+
+The inverse of each v1 trade needs no extra logging: it is the negative of v1's trade P&L
+minus a second round of costs, worked out at review time from trades.csv plus the
+shortable column here.
+
+Every function catches its own errors, so shadow logging can never stop a bot or alter a trade.
+"""
+
+import csv
+import json
+import os
+import re
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import requests
+
+ET = ZoneInfo("America/New_York")
+DATA_URL = "https://data.alpaca.markets"
+PAPER_URL = "https://paper-api.alpaca.markets"
+AI_MODEL = "claude-haiku-5-5"
+CATALYSTS = ["earnings", "guidance", "fda", "contract", "merger", "offering", "analyst",
+             "product", "legal", "macro", "hype", "other", "none"]
+
+
+def _append(path, row, header):
+    path.parent.mkdir(exist_ok=True)
+    new = not path.exists()
+    with path.open("a", newline="") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(header)
+        w.writerow(row)
+
+
+def _at(day, hh, mm):
+    return datetime(day.year, day.month, day.day, hh, mm, tzinfo=ET)
+
+
+def _prev_weekday(day):
+    d = day - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def _get(url, headers, params):
+    r = requests.get(url, headers=headers, params=params, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def fetch_news(sym, day, headers):
+    """Headlines for the symbol from the previous trading day's close up to 9:35 ET today."""
+    start = _at(_prev_weekday(day), 16, 0)
+    end = _at(day, 9, 35)
+    d = _get(f"{DATA_URL}/v1beta1/news", headers, {
+        "symbols": sym, "start": start.isoformat(), "end": end.isoformat(),
+        "limit": 10, "sort": "desc", "include_content": "false"})
+    return d.get("news", []) or []
+
+
+def ai_grade(sym, items):
+    """Ask Claude to grade the news. Returns a dict, or None if no key or no news."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key or not items:
+        return None
+    lines = "\n".join(f"- {n.get('headline', '')} | {(n.get('summary') or '')[:300]}" for n in items[:8])
+    prompt = (
+        f"You are grading pre-market news for the stock {sym}, which is moving at today's open.\n"
+        f"Headlines and summaries since the previous close:\n{lines}\n\n"
+        "Reply with ONLY a JSON object with these keys:\n"
+        '  "grade": "real" if a concrete, material catalyst explains a big move, "hype" if the news is '
+        'promotional, vague, recycled or immaterial, or "none" if nothing here explains a move;\n'
+        f'  "catalyst": one of {json.dumps(CATALYSTS)};\n'
+        '  "direction": "up", "down" or "neutral" (the likely effect on the stock price);\n'
+        '  "confidence": an integer from 1 (low) to 5 (high);\n'
+        '  "reason": at most 15 words.'
+    )
+    r = requests.post("https://api.anthropic.com/v1/messages", timeout=60, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+        json={"model": AI_MODEL, "max_tokens": 200,
+              "messages": [{"role": "user", "content": prompt}]})
+    r.raise_for_status()
+    text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+    m = re.search(r"\{.*\}", text, re.S)
+    out = json.loads(m.group(0)) if m else {}
+    return {
+        "grade": str(out.get("grade", ""))[:10],
+        "catalyst": out.get("catalyst") if out.get("catalyst") in CATALYSTS else "other",
+        "direction": str(out.get("direction", ""))[:10],
+        "confidence": out.get("confidence", ""),
+        "reason": str(out.get("reason", ""))[:120].replace("\n", " "),
+    }
+
+
+def log_news(bot, symbols, day, log_dir, headers, log=print):
+    """Grade the news for each watchlist symbol and append to shadow_news.csv."""
+    header = ["date", "bot", "symbol", "headlines", "ai_grade", "catalyst", "direction",
+              "confidence", "reason", "shortable", "borrow_status"]
+    graded = 0
+    for sym in symbols:
+        try:
+            items = fetch_news(sym, day, headers)
+        except Exception as e:
+            log(f"shadow: news error for {sym}: {e}")
+            items = []
+        try:
+            g = ai_grade(sym, items) or {}
+            if g:
+                graded += 1
+        except Exception as e:
+            log(f"shadow: AI grade error for {sym}: {e}")
+            g = {}
+        try:
+            a = _get(f"{PAPER_URL}/v2/assets/{sym}", headers, {})
+            shortable, borrow = a.get("shortable", ""), a.get("borrow_status", a.get("easy_to_borrow", ""))
+        except Exception:
+            shortable, borrow = "", ""
+        _append(log_dir / "shadow_news.csv",
+                [day.strftime("%Y-%m-%d"), bot, sym, len(items), g.get("grade", ""), g.get("catalyst", ""),
+                 g.get("direction", ""), g.get("confidence", ""), g.get("reason", ""), shortable, borrow],
+                header)
+    log(f"shadow: news logged for {len(symbols)} symbol(s), {graded} AI-graded")
+
+
+def save_watchlist(plans, day, log_dir):
+    for sym, p in plans.items():
+        _append(log_dir / "watchlist.csv",
+                [day.strftime("%Y-%m-%d"), sym, p["hi"], p["lo"], round(p["atr"], 4), round(p["rvol"], 2)],
+                ["date", "symbol", "or_high", "or_low", "atr", "rvol"])
+
+
+def _sim_long(bars, start_idx, entry, stop):
+    """R-multiple of a long from bar start_idx, stopped at `stop`, else exited at the last close."""
+    risk = entry - stop
+    if risk <= 0:
+        return None
+    for b in bars[start_idx:]:
+        if b["l"] <= stop:
+            return -1.0
+    return round((bars[-1]["c"] - entry) / risk, 2)
+
+
+def breakout_study(day, log_dir, headers, max_stop_atr=0.5, fail_window=15, log=print):
+    """For each v2 watchlist stock today, compare a first-break entry with a second-break entry."""
+    f = log_dir / "watchlist.csv"
+    if not f.exists():
+        return
+    with f.open() as fh:
+        rows = [r for r in csv.DictReader(fh) if r["date"] == day.strftime("%Y-%m-%d")]
+    header = ["date", "symbol", "first_break", "first_break_R", "failed_within_15m",
+              "second_break", "second_break_R"]
+    for r in rows:
+        sym, hi, lo, atr = r["symbol"], float(r["or_high"]), float(r["or_low"]), float(r["atr"])
+        try:
+            d = _get(f"{DATA_URL}/v2/stocks/bars", headers, {
+                "symbols": sym, "timeframe": "1Min", "feed": "iex", "limit": 10000,
+                "start": _at(day, 9, 35).isoformat(), "end": _at(day, 15, 50).isoformat()})
+            bars = (d.get("bars") or {}).get(sym) or []
+        except Exception as e:
+            log(f"shadow: bars error for {sym}: {e}")
+            continue
+        first = next((i for i, b in enumerate(bars) if b["h"] > hi), None)
+        first_R = second = second_R = ""
+        failed = ""
+        if first is not None:
+            entry = hi + 0.01
+            stop = max(lo, entry - max_stop_atr * atr)
+            first_R = _sim_long(bars, first, entry, stop)
+            window = bars[first + 1:first + 1 + fail_window]
+            failed = any(b["c"] < hi for b in window)
+            if failed:
+                fail_idx = next(i for i in range(first + 1, min(len(bars), first + 1 + fail_window))
+                                if bars[i]["c"] < hi)
+                second = next((i for i in range(fail_idx + 1, len(bars)) if bars[i]["c"] > hi), None)
+                if second is not None:
+                    e2 = bars[second]["c"]
+                    s2 = max(lo, e2 - max_stop_atr * atr)
+                    second_R = _sim_long(bars, second + 1, e2, s2) if second + 1 < len(bars) else ""
+        t = lambda i: (datetime.fromisoformat(bars[i]["t"].replace("Z", "+00:00")).astimezone(ET).strftime("%H:%M")
+                       if isinstance(i, int) else "")
+        _append(log_dir / "shadow_breaks.csv",
+                [day.strftime("%Y-%m-%d"), sym, t(first), first_R, failed, t(second) if second != "" else "", second_R],
+                header)
+    log(f"shadow: breakout study logged for {len(rows)} symbol(s)")
