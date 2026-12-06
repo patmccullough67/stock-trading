@@ -148,6 +148,31 @@ def rnd(p):
     return round(p, 2) if p >= 1 else round(p, 4)
 
 
+def notify(msg, title="Trading bot"):
+    """Send a push alert through ntfy (topic kept in the NTFY_TOPIC secret). Never stops the bot."""
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic:
+        return
+    try:
+        requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"),
+                      headers={"Title": title}, timeout=10)
+    except Exception:
+        pass
+
+
+def first_equity(current):
+    f = LOG_DIR / "equity.csv"
+    if f.exists():
+        with f.open() as fh:
+            rows = list(csv.DictReader(fh))
+        if rows:
+            try:
+                return float(rows[0]["start_equity"])
+            except (KeyError, ValueError):
+                pass
+    return current
+
+
 def bars(symbols, timeframe, start, end, feed):
     """All bars for the symbols, following pagination. Returns {symbol: [bar, ...]}."""
     out, token = {}, None
@@ -411,6 +436,10 @@ def close_day():
                [today.strftime("%Y-%m-%d"), round(start_equity, 2), round(eq, 2), round(eq - start_equity, 2), len(by_sym)],
                ["date", "start_equity", "equity", "day_pnl", "trades"])
     log(f"DAY DONE: equity ${eq:.2f} (day P&L ${eq - start_equity:.2f})")
+    base = first_equity(start_equity)
+    sign = "+" if eq - start_equity >= 0 else "-"
+    notify(f"v2: {sign}${abs(eq - start_equity):.2f} today, {len(by_sym)} trade(s). "
+           f"Balance ${eq:,.2f} ({(eq / base - 1) * 100:+.1f}% since start)", title="v2 daily result")
 
 
 def main():
@@ -427,6 +456,7 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         log(f"ERROR: {e}")
+        notify(f"v2 stopped with an error: {e}"[:300], title="v2 ERROR")
         raise
     finally:
         save_log(now_et())
