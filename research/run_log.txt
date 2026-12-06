@@ -1,0 +1,18 @@
+16:16:07 Research run 2024-12-01 to 2026-11-30
+16:16:07 Universe: 14829 symbols (active and delisted)
+16:16:09   daily bars: 100/14593 symbols
+16:16:28   daily bars: 1100/14593 symbols
+16:16:48   daily bars: 2100/14593 symbols
+16:17:08   daily bars: 3100/14593 symbols
+16:17:26   daily bars: 4100/14593 symbols
+16:17:47   daily bars: 5100/14593 symbols
+16:18:05   daily bars: 6100/14593 symbols
+16:18:26   daily bars: 7100/14593 symbols
+16:18:45   daily bars: 8100/14593 symbols
+16:19:03   daily bars: 9100/14593 symbols
+16:19:23   daily bars: 10100/14593 symbols
+16:19:42   daily bars: 11100/14593 symbols
+16:20:01   daily bars: 12100/14593 symbols
+16:20:19   daily bars: 13100/14593 symbols
+16:20:39   daily bars: 14100/14593 symbols
+16:21:45 Candidate days: v1 2498, v2 5000
