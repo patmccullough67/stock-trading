@@ -390,6 +390,12 @@ def morning():
                 break
         time.sleep(POLL_SECONDS)
     log(f"Morning done: {entries} entries. Open positions are held with stops until 3:50 PM ET.")
+    try:
+        import shadow
+        shadow.save_watchlist(plans, today, LOG_DIR)
+        shadow.log_news("v2", list(plans), today, LOG_DIR, HEADERS, log)
+    except Exception as e:
+        log(f"shadow logging skipped: {e}")
 
 
 def close_day():
@@ -440,6 +446,11 @@ def close_day():
     sign = "+" if eq - start_equity >= 0 else "-"
     notify(f"v2: {sign}${abs(eq - start_equity):.2f} today, {len(by_sym)} trade(s). "
            f"Balance ${eq:,.2f} ({(eq / base - 1) * 100:+.1f}% since start)", title="v2 daily result")
+    try:
+        import shadow
+        shadow.breakout_study(today, LOG_DIR, HEADERS, MAX_STOP_ATR, log=log)
+    except Exception as e:
+        log(f"shadow logging skipped: {e}")
 
 
 def main():
