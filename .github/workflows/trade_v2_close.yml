@@ -28,6 +28,7 @@ jobs:
         env:
           APCA_V2_KEY_ID: ${{ secrets.APCA_V2_KEY_ID }}
           APCA_V2_SECRET_KEY: ${{ secrets.APCA_V2_SECRET_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python bot_v2.py --close
       - name: Save logs to the repo
         if: always()
