@@ -1,0 +1,30 @@
+name: Test AI key (one-time)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send one tiny request to the AI
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          req = urllib.request.Request(
+              "https://api.anthropic.com/v1/messages",
+              data=json.dumps({"model": "claude-haiku-5-5", "max_tokens": 20,
+                               "messages": [{"role": "user", "content": "Reply with the word OK."}]}).encode(),
+              headers={"x-api-key": os.environ.get("ANTHROPIC_API_KEY", ""),
+                       "anthropic-version": "2023-06-01", "content-type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  body = json.loads(r.read())
+                  print("AI KEY WORKS. Reply:", body["content"][0]["text"])
+          except urllib.error.HTTPError as e:
+              print("AI KEY FAILED:", e.code, e.read().decode()[:300])
+              sys.exit(1)
+          PY
