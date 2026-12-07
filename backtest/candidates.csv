@@ -1,0 +1,7 @@
+version,trades,win_rate,avg_R,total_pnl,return_pct,max_drawdown_pct,profit_factor,losing_streak,harsh_return_pct,without_best10_pct,half_years_up,two_month_up_pct
+Today's rules,666,0.425,0.025,75.66,3.8,12.4,1.02,11,-13.0,-8.5,4,47
+No profit target (hold to 11:30 unless stopped),627,0.367,0.208,1075.32,53.8,12.9,1.25,12,18.5,-44.2,3,44
+Widest stop 7.5% instead of 10%,442,0.457,0.102,488.72,24.4,7.2,1.21,10,-5.1,11.7,5,63
+Both of the above,420,0.379,0.258,1203.44,60.2,8.9,1.37,10,21.8,-43.9,3,54
+"Both, and hold to 3:50 PM",420,0.331,0.277,1408.95,70.4,8.8,1.39,11,24.7,-25.9,3,63
+2-minute opening range (scan at 9:32),1036,0.372,-0.032,-129.91,-6.5,21.5,0.97,13,-25.3,-18.5,2,38

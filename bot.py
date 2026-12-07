@@ -6,7 +6,7 @@ Rules (from "A Day Trading Philosophy"):
                     listed on NASDAQ/NYSE/AMEX, tradable. Keep top 5.
   Range    9:30-9:35 ET opening range (high/low of the first 5 one-minute bars).
   Entry    9:35-10:30 ET, buy when price breaks above the opening-range high.
-  Stop     opening-range low. Skip if stop distance is under 1% or over 10%.
+  Stop     opening-range low. Skip if stop distance is under 1% or over 7.5% (was 10%; changed after the backtest).
   Target   2R (twice the risk distance above entry).
   Size     risk 0.5% of equity per trade, position capped at 50% of equity.
            Risk is halved while equity is 10%+ below its peak.
@@ -39,7 +39,7 @@ MIN_GAP_PCT = 10.0
 WATCHLIST_SIZE = 5
 RISK_PCT = 0.005              # 0.5% of equity per trade
 MAX_POSITION_PCT = 0.50       # position value cap
-MIN_STOP_PCT, MAX_STOP_PCT = 0.01, 0.10
+MIN_STOP_PCT, MAX_STOP_PCT = 0.01, 0.075   # widest stop 7.5% (backtest: backtest/report.md)
 REWARD_R = 2.0
 MAX_TRADES_PER_DAY = 2
 DAILY_LOSS_LIMIT_PCT = 0.015
@@ -294,7 +294,7 @@ def main():
         hi, lo = rng
         stop_pct = (hi - lo) / hi
         if not (MIN_STOP_PCT <= stop_pct <= MAX_STOP_PCT):
-            log(f"{sym}: range {stop_pct*100:.1f}% outside 1-10%, skipped")
+            log(f"{sym}: range {stop_pct*100:.1f}% outside 1-7.5%, skipped")
             continue
         plans[sym] = {"hi": hi, "lo": lo}
         log(f"{sym}: opening range {lo:.2f}-{hi:.2f}, entry above {hi:.2f}")
