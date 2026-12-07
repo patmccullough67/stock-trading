@@ -29,6 +29,13 @@ Each run saves its results to `logs/`:
 - `equity.csv`: daily start and end equity, plus the day's P&L
 - `YYYY-MM-DD.log`: what the bot saw and did that day
 
+## Backtest (testing the rules on past data)
+
+`backtest.py` replays the v1 rules minute by minute on about 3 years of past trading days (Dec 2023 to Dec 2026), with the same money rules as the live bot, and then stress-tests them: three cost levels, each half-year on its own, every possible 2-month stretch, one setting changed at a time, a "tune on the first half, check on the second" test, and a luck check. It only reads market data and never places orders.
+
+- Results: `backtest/report.md` (plus `trades.csv`, `equity.csv`, `sensitivity.csv`, `walk_forward.csv`, `candidates.csv`).
+- To run it again: Actions tab, choose "Backtest v1 (past data)", click **Run workflow**. It takes about 10 minutes and saves a fresh report into `backtest/`.
+
 ## Known limits
 
 - Free IEX data covers small caps thinly, so some gappers are skipped.

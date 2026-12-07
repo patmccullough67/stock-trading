@@ -2,9 +2,6 @@ name: Backtest v1 (past data)
 
 on:
   workflow_dispatch: {}        # Actions tab > "Backtest v1 (past data)" > Run workflow
-  push:                        # temporary: runs once on the review branch; removed before merging
-    branches: [claude/project-thread-53al7s]
-    paths: [backtest.py, .github/workflows/backtest.yml]
 
 permissions:
   contents: write
