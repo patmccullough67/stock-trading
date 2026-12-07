@@ -1,0 +1,6 @@
+date,bot,symbol,headlines,ai_grade,catalyst,direction,confidence,reason,shortable,borrow_status
+2026-12-07,v1,WFF,0,,,,,,False,hard_to_borrow
+2026-12-07,v1,VEEA,0,,,,,,False,hard_to_borrow
+2026-12-07,v1,POAS,1,,other,,,,False,hard_to_borrow
+2026-12-07,v1,TWG,0,,,,,,False,hard_to_borrow
+2026-12-07,v1,JLHL,0,,,,,,False,hard_to_borrow
