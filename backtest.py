@@ -215,9 +215,19 @@ def simulate(days, p):
     for day in days:
         start_eq = eq
         risk_pct = p["risk_pct"] / 2 if eq < peak * (1 - p["dd_halve"]) else p["risk_pct"]
-        picks = sorted((s for s in day["stocks"]
-                        if p["min_price"] <= s["px"] <= p["max_price"] and s["pct"] >= p["min_gap"]),
-                       key=lambda s: -s["pct"])[:p["watchlist"]]
+        scan_min = min(p["or_min"], 5)       # the scan runs when the range ends (9:35 live), never later
+        scanned = []
+        for s in day["stocks"]:
+            px, chg = s["px"], s["pct"]
+            if scan_min < 5:                   # rebuild the % change at an earlier scan, no peeking at 9:35
+                early = [b for b in s["bars"] if b[0] < scan_min]
+                if not early:
+                    continue
+                px = early[-1][4]
+                chg = ((1 + s["pct"] / 100) * px / s["px"] - 1) * 100
+            if p["min_price"] <= px <= p["max_price"] and chg >= p["min_gap"]:
+                scanned.append((chg, s))
+        picks = [s for _, s in sorted(scanned, key=lambda x: -x[0])][:p["watchlist"]]
         plans = []
         for s in picks:
             orb = [b for b in s["bars"] if b[0] < p["or_min"]]
@@ -362,7 +372,7 @@ SWEEPS = [
     ("Minimum gap at 9:35", "min_gap", [5, 7.5, 10, 15, 20, 30], lambda v: f"{v:g}%+"),
     ("Price range", ("min_price", "max_price"), [(1, 10), (2, 10), (2, 20), (5, 20), (2, 50), (5, 50)],
      lambda v: f"${v[0]}-${v[1]}"),
-    ("Opening range length", "or_min", [1, 2, 5, 10, 15], lambda v: f"{v} min (to {hhmm(v)})"),
+    ("Opening range length", "or_min", [1, 2, 5, 10, 15], lambda v: f"{v} min (to {hhmm(v)}, scan at {hhmm(min(v, 5))})"),
     ("Profit target", "reward_r", [1.0, 1.5, 2.0, 3.0, 5.0, 0], lambda v: f"{v:g}R" if v else "none (time exit only)"),
     ("Last entry time", "entry_end", [15, 30, 60, 90], lambda v: hhmm(v)),
     ("Time exit", "exit_min", [30, 60, 120, 210, 380], lambda v: hhmm(v)),
@@ -382,7 +392,7 @@ CANDIDATES = [
     ("Widest stop 7.5% instead of 10%", {"max_stop": 0.075}),
     ("Both of the above", {"reward_r": 0, "max_stop": 0.075}),
     ("Both, and hold to 3:50 PM", {"reward_r": 0, "max_stop": 0.075, "exit_min": 380}),
-    ("2-minute opening range", {"or_min": 2}),
+    ("2-minute opening range (scan at 9:32)", {"or_min": 2}),
 ]
 
 
