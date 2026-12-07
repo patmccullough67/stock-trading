@@ -52,7 +52,7 @@ PREFILTER_GAP = 0.05          # open vs prior close, to short-list a day's stock
 PREFILTER_TOP = 40            # biggest gaps kept per day before the 9:35 check
 KEEP_MIN_PCT, KEEP_MIN_PX, KEEP_MAX_PX = 4.0, 1.0, 60.0   # stored if wide enough for any test
 
-# bot.py's settings, in minutes after 9:30 ET where it is a time
+# bot.py's ORIGINAL settings (widest stop 10%; the live bot now uses 7.5%), times in minutes after 9:30 ET
 BASE = dict(
     min_price=2.0, max_price=20.0, min_gap=10.0, watchlist=5,
     or_min=5, entry_end=60, exit_min=120,           # range 9:30-9:35, entries to 10:30, exit 11:30
