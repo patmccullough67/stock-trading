@@ -451,6 +451,17 @@ def close_day():
         shadow.breakout_study(today, LOG_DIR, HEADERS, MAX_STOP_ATR, log=log)
     except Exception as e:
         log(f"shadow logging skipped: {e}")
+    try:
+        import csv as _csv
+        import shadow
+        wl = LOG_DIR / "watchlist.csv"
+        syms = []
+        if wl.exists():
+            with wl.open() as fh:
+                syms = [r["symbol"] for r in _csv.DictReader(fh) if r["date"] == today.strftime("%Y-%m-%d")]
+        shadow.log_overnight("v2", syms, today, LOG_DIR, HEADERS, log)
+    except Exception as e:
+        log(f"shadow overnight logging skipped: {e}")
 
 
 def main():

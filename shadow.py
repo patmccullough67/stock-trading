@@ -14,6 +14,11 @@ The inverse of each v1 trade needs no extra logging: it is the negative of v1's 
 minus a second round of costs, worked out at review time from trades.csv plus the
 shortable column here.
 
+  shadow_overnight.csv  For every watchlist stock: what it did in after-hours (4-8 PM), in the new
+                     overnight session (9 PM-4 AM, Nasdaq / NYSE Arca, from Dec 6, 2026) and
+                     pre-market (4-9:30 AM), then how it moved from the 9:30 open to 11:00 AM.
+                     Logged after the bot's trading is done, so the free data is >15 min old.
+
 Every function catches its own errors, so shadow logging can never stop a bot or alter a trade.
 """
 
@@ -195,3 +200,63 @@ def breakout_study(day, log_dir, headers, max_stop_atr=0.5, fail_window=15, log=
                 [day.strftime("%Y-%m-%d"), sym, t(first), first_R, failed, t(second) if second != "" else "", second_R],
                 header)
     log(f"shadow: breakout study logged for {len(rows)} symbol(s)")
+
+
+def _ts(b):
+    return datetime.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(ET)
+
+
+def _pct(a, b):
+    return round((a / b - 1) * 100, 2) if a and b else ""
+
+
+def log_overnight(bot, symbols, day, log_dir, headers, log=print):
+    """Record each watchlist stock's after-hours, overnight and pre-market trading, then its first 90 minutes."""
+    header = ["date", "bot", "symbol", "prev_close", "avg_daily_vol", "after_hours_vol", "overnight_vol",
+              "overnight_vol_pct_of_avg", "overnight_high", "overnight_low", "overnight_last",
+              "overnight_move_pct", "premarket_vol", "open", "gap_pct", "gap_share_done_overnight",
+              "open_vs_overnight_high_pct", "open_to_1100_pct", "high_to_1100_pct"]
+    prev = _prev_weekday(day)
+    done = 0
+    for sym in dict.fromkeys(symbols):
+        try:
+            daily = (_get(f"{DATA_URL}/v2/stocks/bars", headers, {
+                "symbols": sym, "timeframe": "1Day", "feed": "sip", "limit": 100,
+                "start": _at(day - timedelta(days=45), 0, 0).isoformat(),
+                "end": _at(prev, 23, 0).isoformat()}).get("bars") or {}).get(sym) or []
+            mins = (_get(f"{DATA_URL}/v2/stocks/bars", headers, {
+                "symbols": sym, "timeframe": "1Min", "feed": "sip", "limit": 10000,
+                "start": _at(prev, 16, 0).isoformat(), "end": _at(day, 11, 0).isoformat()}).get("bars") or {}).get(sym) or []
+        except Exception as e:
+            log(f"shadow: overnight data error for {sym}: {e}")
+            continue
+        if not daily:
+            continue
+        prev_close = daily[-1]["c"]
+        recent = daily[-20:]
+        avg_vol = sum(b["v"] for b in recent) / len(recent)
+        night_start = _at(day - timedelta(days=1), 21, 0)
+
+        def window(a, b):
+            return [x for x in mins if a <= _ts(x) < b]
+
+        ah = window(_at(prev, 16, 0), _at(prev, 20, 0))
+        night = window(night_start, _at(day, 4, 0))
+        pre = window(_at(day, 4, 0), _at(day, 9, 30))
+        session = window(_at(day, 9, 30), _at(day, 11, 0))
+        n_vol = sum(b["v"] for b in night)
+        n_hi = max((b["h"] for b in night), default="")
+        n_lo = min((b["l"] for b in night), default="")
+        n_last = night[-1]["c"] if night else ""
+        opn = session[0]["o"] if session else ""
+        gap = _pct(opn, prev_close)
+        n_move = _pct(n_last, prev_close)
+        share = round(n_move / gap, 2) if n_move != "" and gap not in ("", 0) else ""
+        _append(log_dir / "shadow_overnight.csv", [
+            day.strftime("%Y-%m-%d"), bot, sym, prev_close, int(avg_vol), int(sum(b["v"] for b in ah)), int(n_vol),
+            round(n_vol / avg_vol * 100, 2) if avg_vol else "", n_hi, n_lo, n_last, n_move,
+            int(sum(b["v"] for b in pre)), opn, gap, share, _pct(opn, n_hi),
+            _pct(session[-1]["c"], opn) if session else "",
+            _pct(max(b["h"] for b in session), opn) if session else ""], header)
+        done += 1
+    log(f"shadow: overnight session logged for {done} symbol(s)")
