@@ -1,0 +1,19 @@
+22:25:07 Fetching 2023-12-01 to 2026-12-04
+22:25:08 Universe: 14593 symbols (active and delisted)
+22:25:09   daily bars 100/14593, 2s
+22:25:46   daily bars 2100/14593, 39s
+22:26:23   daily bars 4100/14593, 76s
+22:26:59   daily bars 6100/14593, 111s
+22:27:36   daily bars 8100/14593, 149s
+22:28:12   daily bars 10100/14593, 185s
+22:28:50   daily bars 12100/14593, 223s
+22:29:25   daily bars 14100/14593, 258s
+22:29:34   minute bars: day 1/755 (2023-12-01), 266s
+22:30:06   minute bars: day 101/755 (2024-04-26), 298s
+22:30:39   minute bars: day 201/755 (2024-09-19), 332s
+22:31:11   minute bars: day 301/755 (2025-02-13), 364s
+22:31:43   minute bars: day 401/755 (2025-07-10), 396s
+22:32:17   minute bars: day 501/755 (2025-12-01), 429s
+22:32:49   minute bars: day 601/755 (2026-04-27), 462s
+22:33:21   minute bars: day 701/755 (2026-09-18), 494s
+22:34:15 Saved 755 days, 10186 stock-days, 9 min
