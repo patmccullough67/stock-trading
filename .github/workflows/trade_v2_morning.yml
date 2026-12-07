@@ -2,7 +2,7 @@ name: Bot v2 - morning entries
 
 on:
   schedule:
-    # 14:20 UTC = 9:20 AM New York (standard time). From Mar 14, 2027 change to "20 13 * * 1-5".
+    # 13:30 UTC = 8:30 AM New York (standard time); the bot waits until 9:35. From Mar 14, 2027 change to "30 12 * * 1-5".
     - cron: "30 13 * * 1-5"
   workflow_dispatch: {}
 

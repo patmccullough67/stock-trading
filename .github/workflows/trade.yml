@@ -2,8 +2,8 @@ name: Gap-and-Go paper bot
 
 on:
   schedule:
-    # 14:20 UTC = 9:20 AM New York during standard time (Nov to early March).
-    # When daylight saving starts (Sun Mar 14, 2027), change to "20 13 * * 1-5".
+    # 13:30 UTC = 8:30 AM New York in standard time; the bot itself waits until 9:35.
+    # When daylight saving starts (Sun Mar 14, 2027), change to "30 12 * * 1-5".
     - cron: "30 13 * * 1-5"
   workflow_dispatch: {}        # lets you start it by hand from the Actions tab
 
