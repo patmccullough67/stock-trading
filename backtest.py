@@ -372,7 +372,18 @@ SWEEPS = [
     ("Trades per day", "max_trades", [1, 2, 3], lambda v: str(v)),
 ]
 
-GRID = dict(min_gap=[5, 10, 15, 20], reward_r=[1.5, 2.0, 3.0, 0], entry_end=[15, 30, 60], exit_min=[60, 120, 380])
+GRID = dict(min_gap=[5, 10, 15, 20], reward_r=[1.5, 2.0, 3.0, 0], entry_end=[15, 30, 60], exit_min=[60, 120, 380],
+            max_stop=[0.05, 0.075, 0.10])
+
+# changes that looked promising in the sweeps, re-checked period by period
+CANDIDATES = [
+    ("Today's rules", {}),
+    ("No profit target (hold to 11:30 unless stopped)", {"reward_r": 0}),
+    ("Widest stop 7.5% instead of 10%", {"max_stop": 0.075}),
+    ("Both of the above", {"reward_r": 0, "max_stop": 0.075}),
+    ("Both, and hold to 3:50 PM", {"reward_r": 0, "max_stop": 0.075, "exit_min": 380}),
+    ("2-minute opening range", {"or_min": 2}),
+]
 
 
 def write_csv(name, rows):
@@ -421,6 +432,8 @@ def report():
         y, mo = int(dd["date"][:4]), int(dd["date"][5:7])
         by_half[f"{y} {'Jan-Jun' if mo <= 6 else 'Jul-Dec'}"].append(dd)
     for k in sorted(by_half, key=lambda s: (s[:4], s[5:] != "Jan-Jun")):
+        if len(by_half[k]) < 60:
+            continue                                    # skip a partial half-year at the start
         L.append(row(k, run(by_half[k])[2]))
     L.append("")
 
@@ -470,10 +483,10 @@ def report():
         return (f"gap {ch['min_gap']}%+, target {ch['reward_r'] or 'none'}"
                 f"{'R' if ch['reward_r'] else ''}, entries to {hhmm(ch['entry_end'])}, exit {hhmm(ch['exit_min'])}")
     L += ["## 5. Fair test: tune on the first half, check on the second", "",
-          f"{len(combos)} combinations of gap, target, entry cut-off and exit time were tried on "
+          f"{len(combos)} combinations of gap, target, entry cut-off, exit time and widest stop were tried on "
           f"{train[0]['date']} to {train[-1]['date']}; the best one was then run, unchanged, on "
           f"{test[0]['date']} to {test[-1]['date']}, which it had never seen. Realistic costs.", "", HEAD,
-          row(f"Best on first half ({desc(best[0])}): first half", best[1]),
+          row(f"Best on first half ({desc(best[0])}, widest stop {best[0]['max_stop'] * 100:g}%): first half", best[1]),
           row("Same settings: second half (unseen)", best[2]),
           row("Today's settings: first half", run(train)[2]),
           row("Today's settings: second half", run(test)[2]), "",
@@ -483,15 +496,42 @@ def report():
                                     **{f"first_{k}": v for k, v in a.items()},
                                     **{f"second_{k}": v for k, v in b.items()}} for ch, a, b in res])
 
-    # 6. luck check: shuffle trade order
-    rs = [x["R"] for x in t]
-    if rs:
-        random.seed(1)
-        boot = sorted(st.mean(random.choices(rs, k=len(rs))) for _ in range(2000))
-        L += ["## 6. Could the average be luck?", "",
-              f"Resampling the {len(rs)} realistic-cost trades 2,000 times, the average trade lands between "
-              f"{boot[50]:+.3f}R and {boot[1949]:+.3f}R in 95% of cases "
-              f"(actual {st.mean(rs):+.3f}R). If that range includes zero, the history can't tell a real edge from luck.", ""]
+    # 5b. promising changes, period by period and with harsh costs
+    L += ["## 6. Promising changes, checked every way", "",
+          "Each row: realistic costs unless it says harsh. Half-years start again at $2,000. "
+          "\"Without the best 10\" removes the 10 biggest winning trades, to see if a few lucky trades carry it.", ""]
+    halves_keys = [k for k in sorted(by_half, key=lambda s: (s[:4], s[5:] != "Jan-Jun")) if len(by_half[k]) >= 60]
+    L += ["| Version | Trades | Avg R | Return | Worst drop | Harsh-cost return | Without the best 10 | "
+          "Half-years up | 2-month stretches up |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    cand_rows = []
+    for name, ch in CANDIDATES:
+        tt, dd_, m = run(days, **ch)
+        mh = run(days, **dict(ch, slip=0.005))[2]
+        top = sorted((x["pnl"] for x in tt), reverse=True)[:10]
+        without = (m["total_pnl"] - sum(top)) / BASE["start_equity"] * 100
+        ups = sum(1 for k in halves_keys if run(by_half[k], **ch)[2]["return_pct"] > 0)
+        w = windows(dd_, BASE["start_equity"])
+        wup = sum(1 for x in w if x > 0) / len(w) * 100 if w else 0
+        L.append(f"| {name} | {m['trades']} | {m['avg_R']:+.2f} | {m['return_pct']:+.1f}% | "
+                 f"{m['max_drawdown_pct']:.1f}% | {mh['return_pct']:+.1f}% | {without:+.1f}% | "
+                 f"{ups} of {len(halves_keys)} | {wup:.0f}% |")
+        cand_rows.append({"version": name, **m, "harsh_return_pct": mh["return_pct"],
+                          "without_best10_pct": round(without, 1), "half_years_up": ups,
+                          "two_month_up_pct": round(wup)})
+    write_csv("candidates.csv", cand_rows)
+    L.append("")
+
+    # 7. luck check: shuffle trade order
+    L += ["## 7. Could the average be luck?", "",
+          "Each version's realistic-cost trades were resampled 2,000 times. The range is where the average trade "
+          "lands in 95% of cases. If it includes zero, the history can't tell a real edge from luck.", ""]
+    random.seed(1)
+    for name, ch in CANDIDATES:
+        rs = [x["R"] for x in run(days, **ch)[0]]
+        if rs:
+            boot = sorted(st.mean(random.choices(rs, k=len(rs))) for _ in range(2000))
+            L.append(f"- {name}: average {st.mean(rs):+.3f}R, range {boot[50]:+.3f}R to {boot[1949]:+.3f}R.")
+    L.append("")
 
     L += ["## Limits of this test", "",
           "- 1-minute bars: what happened inside a minute is guessed (stop assumed before target).",
