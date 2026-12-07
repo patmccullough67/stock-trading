@@ -3,7 +3,7 @@ name: Bot v2 - morning entries
 on:
   schedule:
     # 14:20 UTC = 9:20 AM New York (standard time). From Mar 14, 2027 change to "20 13 * * 1-5".
-    - cron: "20 14 * * 1-5"
+    - cron: "30 13 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   morning:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

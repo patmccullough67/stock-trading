@@ -4,7 +4,7 @@ on:
   schedule:
     # 14:20 UTC = 9:20 AM New York during standard time (Nov to early March).
     # When daylight saving starts (Sun Mar 14, 2027), change to "20 13 * * 1-5".
-    - cron: "20 14 * * 1-5"
+    - cron: "30 13 * * 1-5"
   workflow_dispatch: {}        # lets you start it by hand from the Actions tab
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
