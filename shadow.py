@@ -18,6 +18,11 @@ shortable column here.
                      overnight session (9 PM-4 AM, Nasdaq / NYSE Arca, from Dec 6, 2026) and
                      pre-market (4-9:30 AM), then how it moved from the 9:30 open to 11:00 AM.
                      Logged after the bot's trading is done, so the free data is >15 min old.
+  shadow_fade.csv    (v1) For every v1 watchlist stock: what a SHORT would have earned if it broke
+                     below its 5-minute opening-range low between 9:35 and 10:30 ET (the mirror
+                     image of v1's long): stop at the range high, target 2R, out by 11:30 ET.
+                     Also records whether the stock was shortable / easy to borrow and whether the
+                     short-sale restriction (stock down 10%+ from prior close) was in force.
 
 Every function catches its own errors, so shadow logging can never stop a bot or alter a trade.
 """
@@ -260,3 +265,68 @@ def log_overnight(bot, symbols, day, log_dir, headers, log=print):
             _pct(max(b["h"] for b in session), opn) if session else ""], header)
         done += 1
     log(f"shadow: overnight session logged for {done} symbol(s)")
+
+
+def log_fade(symbols, day, log_dir, headers, min_stop=0.01, max_stop=0.075, log=print):
+    """Simulate a short on each v1 watchlist stock when it breaks its opening-range low. No orders."""
+    header = ["date", "symbol", "prev_close", "or_high", "or_low", "range_pct", "entry_time", "entry",
+              "stop", "R", "exit", "ssr_active", "shortable", "borrow_status", "note"]
+    prev = _prev_weekday(day)
+    n = 0
+    for sym in dict.fromkeys(symbols):
+        note, entry_t, entry, stop, R, how, ssr = "", "", "", "", "", "", ""
+        try:
+            daily = (_get(f"{DATA_URL}/v2/stocks/bars", headers, {
+                "symbols": sym, "timeframe": "1Day", "feed": "sip", "limit": 10,
+                "start": _at(day - timedelta(days=10), 0, 0).isoformat(),
+                "end": _at(prev, 23, 0).isoformat()}).get("bars") or {}).get(sym) or []
+            bars = (_get(f"{DATA_URL}/v2/stocks/bars", headers, {
+                "symbols": sym, "timeframe": "1Min", "feed": "sip", "limit": 10000,
+                "start": _at(day, 9, 30).isoformat(), "end": _at(day, 11, 30).isoformat()}).get("bars") or {}).get(sym) or []
+        except Exception as e:
+            log(f"shadow: fade data error for {sym}: {e}")
+            continue
+        try:
+            a = _get(f"{PAPER_URL}/v2/assets/{sym}", headers, {})
+            shortable, borrow = a.get("shortable", ""), a.get("borrow_status", a.get("easy_to_borrow", ""))
+        except Exception:
+            shortable, borrow = "", ""
+        prev_close = daily[-1]["c"] if daily else ""
+        orb = [b for b in bars if _ts(b) < _at(day, 9, 35)]
+        hi = max((b["h"] for b in orb), default="")
+        lo = min((b["l"] for b in orb), default="")
+        rng = round((hi - lo) / hi * 100, 2) if orb else ""
+        if len(orb) < 3:
+            note = "no opening range"
+        elif not (min_stop * 100 <= rng <= 10):
+            note = "range outside 1-10%"
+        else:
+            idx = next((i for i, b in enumerate(bars) if _at(day, 9, 35) <= _ts(b) < _at(day, 10, 30) and b["l"] < lo), None)
+            if idx is None:
+                note = "no breakdown before 10:30"
+            else:
+                entry = round(lo - 0.01, 4)
+                stop = hi
+                if (stop - entry) / entry > max_stop:
+                    note = "stop too far"
+                    entry, stop = "", ""
+                else:
+                    risk = stop - entry
+                    target = entry - 2 * risk
+                    entry_t = _ts(bars[idx]).strftime("%H:%M")
+                    ssr = bool(prev_close and min(b["l"] for b in bars[:idx + 1]) <= prev_close * 0.9)
+                    R, how = None, "11:30"
+                    for b in bars[idx:]:
+                        if b["h"] >= stop:          # stop assumed first if both touched in one minute
+                            R, how = -1.0, "stop"
+                            break
+                        if b["l"] <= target:
+                            R, how = 2.0, "target"
+                            break
+                    if R is None:
+                        R = round((entry - bars[-1]["c"]) / risk, 2)
+        _append(log_dir / "shadow_fade.csv",
+                [day.strftime("%Y-%m-%d"), sym, prev_close, hi, lo, rng, entry_t, entry, stop, R, how,
+                 ssr, shortable, borrow, note], header)
+        n += 1
+    log(f"shadow: short-fade study logged for {n} symbol(s)")

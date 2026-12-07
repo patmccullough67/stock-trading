@@ -352,6 +352,12 @@ def main():
         shadow.log_overnight("v1", [s for s, _, _ in picks], today, LOG_DIR, HEADERS, log)
     except Exception as e:
         log(f"shadow overnight logging skipped: {e}")
+    try:
+        import shadow
+        sleep_until(at(11, 47))    # free price data is 15 min delayed; need bars up to 11:30
+        shadow.log_fade([s for s, _, _ in picks], today, LOG_DIR, HEADERS, MIN_STOP_PCT, MAX_STOP_PCT, log)
+    except Exception as e:
+        log(f"shadow fade logging skipped: {e}")
     LOG_DIR.mkdir(exist_ok=True)
     with (LOG_DIR / f"{today:%Y-%m-%d}.log").open("a") as fh:
         fh.write("\n".join(LOG_LINES) + "\n")
