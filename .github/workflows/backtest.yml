@@ -1,0 +1,50 @@
+name: Backtest v1 (past data)
+
+on:
+  workflow_dispatch: {}        # Actions tab > "Backtest v1 (past data)" > Run workflow
+  push:                        # temporary: runs once on the review branch; removed before merging
+    branches: [claude/project-thread-53al7s]
+    paths: [backtest.py, .github/workflows/backtest.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Download about 3 years of past market data (read-only, no orders)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python backtest.py fetch
+      - name: Replay the bot's rules and write the report
+        run: python backtest.py report
+      - name: Keep the downloaded data for 30 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-data
+          path: backtest/data/events.json.gz
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Save the report to the repo
+        if: always()
+        run: |
+          git config user.name "gap-bot"
+          git config user.email "gap-bot@users.noreply.github.com"
+          git add backtest || true
+          git commit -m "Backtest results $(date -u +%Y-%m-%d)" || echo "No results"
+          git pull --rebase || true
+          git push || echo "Push failed"
