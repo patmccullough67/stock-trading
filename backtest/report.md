@@ -65,11 +65,11 @@ Realistic costs. **Bold** = today's setting. A robust rule should look similar f
 
 | Version | Trades | Win rate | Avg R | Profit/loss on $2,000 | Return | Worst drop | Profit factor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 min (to 9:31) | 1281 | 43% | +0.17 | $+3,594 | +179.7% | 9.5% | 1.30 |
-| 2 min (to 9:32) | 1066 | 42% | +0.10 | $+1,332 | +66.6% | 8.5% | 1.17 |
-| **5 min (to 9:35)** | 666 | 42% | +0.03 | $+76 | +3.8% | 12.4% | 1.02 |
-| 10 min (to 9:40) | 397 | 44% | +0.04 | $+179 | +8.9% | 8.1% | 1.10 |
-| 15 min (to 9:45) | 278 | 44% | -0.03 | $-95 | -4.8% | 10.4% | 0.91 |
+| 1 min (to 9:31, scan at 9:31) | 1273 | 37% | +0.02 | $+76 | +3.8% | 14.9% | 1.01 |
+| 2 min (to 9:32, scan at 9:32) | 1036 | 37% | -0.03 | $-130 | -6.5% | 21.5% | 0.97 |
+| **5 min (to 9:35, scan at 9:35)** | 666 | 42% | +0.03 | $+76 | +3.8% | 12.4% | 1.02 |
+| 10 min (to 9:40, scan at 9:35) | 397 | 44% | +0.04 | $+179 | +8.9% | 8.1% | 1.10 |
+| 15 min (to 9:45, scan at 9:35) | 278 | 44% | -0.03 | $-95 | -4.8% | 10.4% | 0.91 |
 
 ### Profit target
 
@@ -161,7 +161,7 @@ Each row: realistic costs unless it says harsh. Half-years start again at $2,000
 | Widest stop 7.5% instead of 10% | 442 | +0.10 | +24.4% | 7.2% | -5.1% | +11.7% | 5 of 6 | 63% |
 | Both of the above | 420 | +0.26 | +60.2% | 8.9% | +21.8% | -43.9% | 3 of 6 | 54% |
 | Both, and hold to 3:50 PM | 420 | +0.28 | +70.4% | 8.8% | +24.7% | -25.9% | 3 of 6 | 63% |
-| 2-minute opening range | 1066 | +0.10 | +66.6% | 8.5% | -4.1% | +45.6% | 5 of 6 | 71% |
+| 2-minute opening range (scan at 9:32) | 1036 | -0.03 | -6.5% | 21.5% | -25.3% | -18.5% | 2 of 6 | 38% |
 
 ## 7. Could the average be luck?
 
@@ -172,7 +172,7 @@ Each version's realistic-cost trades were resampled 2,000 times. The range is wh
 - Widest stop 7.5% instead of 10%: average +0.102R, range -0.005R to +0.212R.
 - Both of the above: average +0.258R, range -0.047R to +0.707R.
 - Both, and hold to 3:50 PM: average +0.277R, range +0.002R to +0.576R.
-- 2-minute opening range: average +0.099R, range +0.020R to +0.182R.
+- 2-minute opening range (scan at 9:32): average -0.032R, range -0.111R to +0.049R.
 
 ## Limits of this test
 

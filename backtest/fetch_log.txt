@@ -1,19 +1,19 @@
-22:40:30 Fetching 2023-12-01 to 2026-12-04
-22:40:30 Universe: 14593 symbols (active and delisted)
-22:40:32   daily bars 100/14593, 2s
-22:41:09   daily bars 2100/14593, 39s
-22:41:45   daily bars 4100/14593, 75s
-22:42:21   daily bars 6100/14593, 111s
-22:42:59   daily bars 8100/14593, 149s
-22:43:36   daily bars 10100/14593, 185s
-22:44:13   daily bars 12100/14593, 223s
-22:44:48   daily bars 14100/14593, 258s
-22:44:57   minute bars: day 1/755 (2023-12-01), 267s
-22:45:29   minute bars: day 101/755 (2024-04-26), 299s
-22:46:10   minute bars: day 201/755 (2024-09-19), 340s
-22:46:43   minute bars: day 301/755 (2025-02-13), 373s
-22:47:15   minute bars: day 401/755 (2025-07-10), 405s
-22:47:49   minute bars: day 501/755 (2025-12-01), 439s
-22:48:21   minute bars: day 601/755 (2026-04-27), 471s
-22:48:54   minute bars: day 701/755 (2026-09-18), 504s
-22:49:48 Saved 755 days, 10186 stock-days, 9 min
+22:56:26 Fetching 2023-12-01 to 2026-12-04
+22:56:27 Universe: 14593 symbols (active and delisted)
+22:56:29   daily bars 100/14593, 2s
+22:57:06   daily bars 2100/14593, 39s
+22:57:42   daily bars 4100/14593, 76s
+22:58:18   daily bars 6100/14593, 112s
+22:58:56   daily bars 8100/14593, 149s
+22:59:32   daily bars 10100/14593, 185s
+23:00:09   daily bars 12100/14593, 223s
+23:00:45   daily bars 14100/14593, 258s
+23:00:53   minute bars: day 1/755 (2023-12-01), 267s
+23:01:26   minute bars: day 101/755 (2024-04-26), 300s
+23:01:59   minute bars: day 201/755 (2024-09-19), 332s
+23:02:31   minute bars: day 301/755 (2025-02-13), 364s
+23:03:04   minute bars: day 401/755 (2025-07-10), 398s
+23:03:38   minute bars: day 501/755 (2025-12-01), 431s
+23:04:10   minute bars: day 601/755 (2026-04-27), 463s
+23:04:42   minute bars: day 701/755 (2026-09-18), 496s
+23:05:36 Saved 755 days, 10186 stock-days, 9 min
