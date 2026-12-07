@@ -20,7 +20,6 @@ Same rules, realistic costs, each half-year tested on its own (each starts again
 
 | Version | Trades | Win rate | Avg R | Profit/loss on $2,000 | Return | Worst drop | Profit factor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2023 Jul-Dec | 16 | 50% | +0.32 | $+51 | +2.6% | 1.0% | 1.74 |
 | 2024 Jan-Jun | 115 | 42% | +0.02 | $+23 | +1.2% | 5.9% | 1.04 |
 | 2024 Jul-Dec | 96 | 45% | +0.12 | $+113 | +5.6% | 4.6% | 1.24 |
 | 2025 Jan-Jun | 105 | 42% | -0.07 | $-72 | -3.6% | 7.8% | 0.87 |
@@ -140,20 +139,40 @@ Realistic costs. **Bold** = today's setting. A robust rule should look similar f
 
 ## 5. Fair test: tune on the first half, check on the second
 
-144 combinations of gap, target, entry cut-off and exit time were tried on 2023-12-01 to 2025-06-04; the best one was then run, unchanged, on 2025-06-05 to 2026-12-04, which it had never seen. Realistic costs.
+432 combinations of gap, target, entry cut-off, exit time and widest stop were tried on 2023-12-01 to 2025-06-04; the best one was then run, unchanged, on 2025-06-05 to 2026-12-04, which it had never seen. Realistic costs.
 
 | Version | Trades | Win rate | Avg R | Profit/loss on $2,000 | Return | Worst drop | Profit factor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Best on first half (gap 10%+, target none, entries to 10:30, exit 11:30): first half | 294 | 38% | +0.28 | $+805 | +40.2% | 10.4% | 1.36 |
-| Same settings: second half (unseen) | 333 | 36% | +0.15 | $+479 | +24.0% | 9.7% | 1.24 |
+| Best on first half (gap 5%+, target none, entries to 9:45, exit 11:30, widest stop 5%): first half | 99 | 46% | +0.95 | $+1,061 | +53.0% | 3.1% | 2.48 |
+| Same settings: second half (unseen) | 59 | 44% | +0.54 | $+325 | +16.2% | 3.3% | 1.95 |
 | Today's settings: first half | 319 | 44% | +0.05 | $+156 | +7.8% | 8.5% | 1.09 |
 | Today's settings: second half | 347 | 42% | +0.00 | $-67 | -3.4% | 11.1% | 0.96 |
 
-- Combinations profitable in the first half: 116 of 144; in the second half: 87; in both: 76.
+- Combinations profitable in the first half: 376 of 432; in the second half: 375; in both: 336.
 
-## 6. Could the average be luck?
+## 6. Promising changes, checked every way
 
-Resampling the 666 realistic-cost trades 2,000 times, the average trade lands between -0.065R and +0.119R in 95% of cases (actual +0.025R). If that range includes zero, the history can't tell a real edge from luck.
+Each row: realistic costs unless it says harsh. Half-years start again at $2,000. "Without the best 10" removes the 10 biggest winning trades, to see if a few lucky trades carry it.
+
+| Version | Trades | Avg R | Return | Worst drop | Harsh-cost return | Without the best 10 | Half-years up | 2-month stretches up |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Today's rules | 666 | +0.03 | +3.8% | 12.4% | -13.0% | -8.5% | 4 of 6 | 47% |
+| No profit target (hold to 11:30 unless stopped) | 627 | +0.21 | +53.8% | 12.9% | +18.5% | -44.2% | 3 of 6 | 44% |
+| Widest stop 7.5% instead of 10% | 442 | +0.10 | +24.4% | 7.2% | -5.1% | +11.7% | 5 of 6 | 63% |
+| Both of the above | 420 | +0.26 | +60.2% | 8.9% | +21.8% | -43.9% | 3 of 6 | 54% |
+| Both, and hold to 3:50 PM | 420 | +0.28 | +70.4% | 8.8% | +24.7% | -25.9% | 3 of 6 | 63% |
+| 2-minute opening range | 1066 | +0.10 | +66.6% | 8.5% | -4.1% | +45.6% | 5 of 6 | 71% |
+
+## 7. Could the average be luck?
+
+Each version's realistic-cost trades were resampled 2,000 times. The range is where the average trade lands in 95% of cases. If it includes zero, the history can't tell a real edge from luck.
+
+- Today's rules: average +0.025R, range -0.065R to +0.119R.
+- No profit target (hold to 11:30 unless stopped): average +0.208R, range -0.013R to +0.493R.
+- Widest stop 7.5% instead of 10%: average +0.102R, range -0.005R to +0.212R.
+- Both of the above: average +0.258R, range -0.047R to +0.707R.
+- Both, and hold to 3:50 PM: average +0.277R, range +0.002R to +0.576R.
+- 2-minute opening range: average +0.099R, range +0.020R to +0.182R.
 
 ## Limits of this test
 
