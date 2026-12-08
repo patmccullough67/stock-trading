@@ -4,3 +4,8 @@ date,bot,symbol,headlines,ai_grade,catalyst,direction,confidence,reason,shortabl
 2026-12-07,v1,POAS,1,,other,,,,False,hard_to_borrow
 2026-12-07,v1,TWG,0,,,,,,False,hard_to_borrow
 2026-12-07,v1,JLHL,0,,,,,,False,hard_to_borrow
+2026-12-08,v1,CRE,0,,,,,,False,hard_to_borrow
+2026-12-08,v1,TWG,0,,,,,,False,hard_to_borrow
+2026-12-08,v1,STAK,0,,,,,,False,hard_to_borrow
+2026-12-08,v1,USNA,1,,other,,,,True,easy_to_borrow
+2026-12-08,v1,SMX,0,,,,,,False,hard_to_borrow
