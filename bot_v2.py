@@ -466,6 +466,12 @@ def close_day():
         shadow.log_overnight("v2", syms, today, LOG_DIR, HEADERS, log)
     except Exception as e:
         log(f"shadow overnight logging skipped: {e}")
+    try:
+        import shadow
+        sleep_until(at(16, 7, today))    # free data is 15 min delayed; need bars up to 3:50 PM
+        shadow.log_metals(today, LOG_DIR, HEADERS, log)
+    except Exception as e:
+        log(f"shadow metals logging skipped: {e}")
 
 
 def main():

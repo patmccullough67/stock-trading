@@ -18,6 +18,12 @@ shortable column here.
                      overnight session (9 PM-4 AM, Nasdaq / NYSE Arca, from Dec 6, 2026) and
                      pre-market (4-9:30 AM), then how it moved from the 9:30 open to 11:00 AM.
                      Logged after the bot's trading is done, so the free data is >15 min old.
+  shadow_metals.csv  (v2 close job) Every trading day, for 9 precious-metal funds (GLD, SLV, SIVR,
+                     GDX, GDXJ, SIL, SILJ, PPLT, PALL): first 5-minute candle colour and volume vs
+                     normal, overnight gap, and what the metals SHORT rule (red first candle, volume
+                     >= 2x normal, short the break of the 5-minute low 9:35-10:30, stop at the
+                     5-minute high but no more than 0.5 x ATR away, hold to 3:50 PM) would have
+                     earned, plus the mirror-image long. No orders.
   shadow_fade.csv    (v1) For every v1 watchlist stock: what a SHORT would have earned if it broke
                      below its 5-minute opening-range low between 9:35 and 10:30 ET (the mirror
                      image of v1's long): stop at the range high, target 2R, out by 11:30 ET.
@@ -330,3 +336,97 @@ def log_fade(symbols, day, log_dir, headers, min_stop=0.01, max_stop=0.075, log=
                  ssr, shortable, borrow, note], header)
         n += 1
     log(f"shadow: short-fade study logged for {n} symbol(s)")
+
+
+METAL_FUNDS = ["GLD", "SLV", "SIVR", "GDX", "GDXJ", "SIL", "SILJ", "PPLT", "PALL"]
+METAL_COST_EACH_WAY = 0.0003
+
+
+def _bars(sym, tf, start, end, headers):
+    out, token = [], None
+    while True:
+        params = {"symbols": sym, "timeframe": tf, "feed": "sip", "limit": 10000,
+                  "start": start.isoformat(), "end": end.isoformat()}
+        if token:
+            params["page_token"] = token
+        d = _get(f"{DATA_URL}/v2/stocks/bars", headers, params)
+        out.extend((d.get("bars") or {}).get(sym) or [])
+        token = d.get("next_page_token")
+        if not token:
+            return out
+
+
+def log_metals(day, log_dir, headers, log=print):
+    """Daily record of the metals short rule (and its long mirror) on precious-metal funds. No orders."""
+    header = ["date", "symbol", "prev_close", "gap_pct", "or_open", "or_close", "or_high", "or_low",
+              "first_candle", "first5_vol", "rvol", "atr", "side", "entry_time", "entry", "stop",
+              "R_before_costs", "cost_R", "R", "rule_trade", "note"]
+    n = 0
+    for sym in METAL_FUNDS:
+        try:
+            daily = _bars(sym, "1Day", _at(day - timedelta(days=40), 0, 0), _at(_prev_weekday(day), 23, 0), headers)
+            fives = _bars(sym, "5Min", _at(day - timedelta(days=35), 9, 30), _at(_prev_weekday(day), 16, 0), headers)
+            mins = _bars(sym, "1Min", _at(day, 9, 30), _at(day, 15, 50), headers)
+        except Exception as e:
+            log(f"shadow: metals data error for {sym}: {e}")
+            continue
+        if len(daily) < 15 or not mins:
+            continue
+        prev_close = daily[-1]["c"]
+        trs = [max(x["h"] - x["l"], abs(x["h"] - y["c"]), abs(x["l"] - y["c"]))
+               for y, x in zip(daily[-15:-1], daily[-14:])]
+        atr = sum(trs) / len(trs)
+        hist = [b["v"] for b in fives if _ts(b).hour == 9 and _ts(b).minute == 30][-14:]
+        orb = [b for b in mins if _ts(b) < _at(day, 9, 35)]
+        note = side = entry_t = entry = stop = r = cost_r = net = ""
+        rule = False
+        if len(orb) < 3 or len(hist) < 5:
+            note = "not enough data"
+            o = c = hi = lo = v5 = rvol = ""
+            colour = ""
+        else:
+            o, c = round(orb[0]["o"], 4), round(orb[-1]["c"], 4)
+            hi, lo = round(max(b["h"] for b in orb), 4), round(min(b["l"] for b in orb), 4)
+            v5 = sum(b["v"] for b in orb)
+            rvol = round(v5 / (sum(hist) / len(hist)), 2)
+            colour = "green" if c > o else ("red" if c < o else "flat")
+            side = {"red": "short", "green": "long"}.get(colour, "")
+            idx = None
+            for j, b in enumerate(mins):
+                t = _ts(b)
+                if t < _at(day, 9, 35):
+                    continue
+                if t >= _at(day, 10, 30):
+                    break
+                if (side == "short" and b["l"] < lo) or (side == "long" and b["h"] > hi):
+                    idx = j
+                    break
+            if not side:
+                note = "flat first candle"
+            elif idx is None:
+                note = "no break before 10:30"
+            else:
+                if side == "short":
+                    entry = round(lo - 0.01, 4)
+                    stop = min(hi, entry + 0.5 * atr)
+                else:
+                    entry = round(hi + 0.01, 4)
+                    stop = max(lo, entry - 0.5 * atr)
+                risk = abs(entry - stop)
+                hit = False
+                for b in mins[idx:]:
+                    if (side == "short" and b["h"] >= stop) or (side == "long" and b["l"] <= stop):
+                        hit = True
+                        break
+                last = mins[-1]["c"]
+                r = -1.0 if hit else ((entry - last) if side == "short" else (last - entry)) / risk
+                cost_r = 2 * METAL_COST_EACH_WAY * entry / risk
+                net = round(r - cost_r, 3)
+                r, cost_r, stop = round(r, 3), round(cost_r, 3), round(stop, 4)
+                entry_t = _ts(mins[idx]).strftime("%H:%M")
+                rule = side == "short" and rvol >= 2
+        _append(log_dir / "shadow_metals.csv",
+                [day.strftime("%Y-%m-%d"), sym, prev_close, _pct(mins[0]["o"], prev_close), o, c, hi, lo, colour,
+                 v5, rvol, round(atr, 4), side, entry_t, entry, stop, r, cost_r, net, rule, note], header)
+        n += 1
+    log(f"shadow: metals logged for {n} fund(s)")

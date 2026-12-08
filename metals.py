@@ -1,4 +1,6 @@
 """
+Metals research run (follow-up Dec 8: METALS_SYMBOLS=SIL,SILJ,PPLT,PALL tests the metals short on funds it was not found on)
+
 Metals research run: does v2's opening-range breakout work on gold and silver funds?
 Read-only (Alpaca market data only, no orders). Run by the "Metals research run" workflow.
 
@@ -22,7 +24,8 @@ from zoneinfo import ZoneInfo
 import requests
 
 ET = ZoneInfo("America/New_York")
-SYMBOLS = ["GLD", "SLV", "GDX", "GDXJ"]
+SYMBOLS = os.environ.get("METALS_SYMBOLS", "GLD,SLV,GDX,GDXJ").split(",")
+TAG = os.environ.get("METALS_TAG", "")
 START = date.fromisoformat(os.environ.get("METALS_START", "2024-12-01"))
 END = date.fromisoformat(os.environ.get("METALS_END", "2026-11-30"))
 COST_EACH_WAY = 0.0003
@@ -154,6 +157,8 @@ def main():
     primary = [x for x in longs if x["rvol"] >= 2]
     p = stats(primary)
     passes = bool(p.get("trades", 0) >= 100 and p["avg_R"] >= 0.15 and p["half1"] >= 0.10 and p["half2"] >= 0.10)
+    fu = stats([x for x in rows if x["side"] == "short" and x["rvol"] >= 2])
+    fu_pass = bool(fu.get("trades", 0) >= 40 and fu["avg_R"] >= 0.2 and fu["half1"] >= 0.10 and fu["half2"] >= 0.10)
     lines = ["# Metals research run", "",
              f"Period {START} to {END}, SIP minute data, symbols {', '.join(SYMBOLS)}. Costs 0.03% each way.", "",
              "## Primary test (v2 rules: green first candle, RVOL >= 2, long only)",
@@ -164,10 +169,12 @@ def main():
              f"- Long, no volume filter: {stats(longs)}",
              f"- Short on red first candle, RVOL >= 2: {stats([x for x in rows if x['side'] == 'short' and x['rvol'] >= 2])}",
              f"- Short, no volume filter: {stats([x for x in rows if x['side'] == 'short'])}", "",
+             "## Follow-up pass line (set Dec 8, 2026 before this run): short on red first candle, RVOL >= 2",
+             f"- {fu}", f"- PASSES (>= +0.2R after costs over 40+ trades, >= +0.1R in each half): {fu_pass}", "",
              "## Data", *[f"- {x}" for x in log]]
     OUT.mkdir(exist_ok=True)
-    (OUT / "metals_summary.md").write_text("\n".join(lines) + "\n")
-    with (OUT / "metals_trades.csv").open("w", newline="") as fh:
+    (OUT / f"metals{TAG}_summary.md").write_text("\n".join(lines) + "\n")
+    with (OUT / f"metals{TAG}_trades.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else ["date"])
         w.writeheader()
         w.writerows(rows)
