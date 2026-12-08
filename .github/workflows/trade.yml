@@ -2,9 +2,12 @@ name: Gap-and-Go paper bot
 
 on:
   schedule:
-    # 13:30 UTC = 8:30 AM New York in standard time; the bot itself waits until 9:35.
-    # When daylight saving starts (Sun Mar 14, 2027), change to "30 12 * * 1-5".
-    - cron: "30 13 * * 1-5"
+    # Two starts: 12:05 UTC = 7:05 AM and 13:05 UTC = 8:05 AM New York (standard time).
+    # GitHub often starts scheduled jobs 1+ hour late; the bot waits until 9:35 on its own,
+    # and the second start exits if the first already ran today.
+    # From Mar 14, 2027 (daylight saving) change to "5 11 * * 1-5" and "5 12 * * 1-5".
+    - cron: "5 12 * * 1-5"
+    - cron: "5 13 * * 1-5"
   workflow_dispatch: {}        # lets you start it by hand from the Actions tab
 
 permissions:
@@ -17,9 +20,12 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+
+      - name: Get the latest logs (so a backup start can see an earlier run)
+        run: git pull --ff-only || true
 
       - uses: actions/setup-python@v5
         with:

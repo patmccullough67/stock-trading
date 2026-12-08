@@ -341,6 +341,10 @@ def morning():
     if not clock["is_open"] and next_open.date() != today.date():
         log("Market is closed today. Nothing to do.")
         return
+    done_log = LOG_DIR / f"{today:%Y-%m-%d}.log"
+    if done_log.exists() and "v2 start equity" in done_log.read_text():
+        print("Already ran today (backup start). Nothing to do.")
+        sys.exit(0)
     if now_et() > at(10, 30):
         log("Too late to start (after 10:30 ET).")
         return
