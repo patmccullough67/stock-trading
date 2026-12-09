@@ -1,0 +1,15 @@
+2026-12-09 08:39:35 ET  Start equity $2000.00, peak $2000.00, risk/trade 0.50%
+2026-12-09 09:35:01 ET  Watchlist: CODX +77% $2.03, AVXX +47% $14.45, NUS +43% $5.16, GDHG +39% $3.54, XHG +22% $3.91
+2026-12-09 09:35:01 ET  CODX: range 27.4% outside 1-7.5%, skipped
+2026-12-09 09:35:01 ET  AVXX: no opening-range bars on IEX, skipped
+2026-12-09 09:35:01 ET  NUS: opening range 5.09-5.18, entry above 5.18
+2026-12-09 09:35:01 ET  GDHG: opening range 3.60-3.75, entry above 3.75
+2026-12-09 09:35:01 ET  XHG: range 7.9% outside 1-7.5%, skipped
+2026-12-09 09:39:54 ET  ENTRY NUS: 83 sh near 5.21, stop 5.09, target 5.45, risk $9.96
+2026-12-09 10:30:05 ET  Holding until 11:30 ET time exit (stop/target orders stay live)
+2026-12-09 11:30:02 ET  Time exit: all orders cancelled, positions closed
+2026-12-09 11:30:08 ET  TRADE NUS: 83 sh, in 5.20, out 5.12, P&L $-6.64
+2026-12-09 11:30:09 ET  DAY DONE: equity $1993.36 (day P&L $-6.64)
+2026-12-09 11:30:10 ET  shadow: news logged for 5 symbol(s), 0 AI-graded
+2026-12-09 11:30:11 ET  shadow: overnight session logged for 5 symbol(s)
+2026-12-09 11:47:01 ET  shadow: short-fade study logged for 5 symbol(s)
