@@ -7,7 +7,7 @@ import news_sources, shadow
 H = {"APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"], "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"]}
 out = []
 for day, syms in [(date(2026, 12, 9), ["CODX", "AVXX", "NUS", "GDHG", "XHG"]),
-                  (date(2026, 12, 8), ["CRE", "TWG", "STAK", "USNA", "SMX"])]:
+                  (date(2026, 12, 8), ["STAK", "SMX"])]:
     start, end = shadow.news_window(day)
     for s in syms:
         items, counts, forms, errors = news_sources.gather(s, start, end, H, shadow.DATA_URL, out.append)

@@ -105,7 +105,7 @@ def ai_grade(sym, items, log=print):
     )
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=60, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": AI_MODEL, "max_tokens": 400,
+        json={"model": AI_MODEL, "max_tokens": 2000,
               "messages": [{"role": "user", "content": prompt}]})
     r.raise_for_status()
     body = r.json()

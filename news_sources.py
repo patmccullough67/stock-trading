@@ -15,6 +15,7 @@ Sources
 The public repo stores only counts, filing form types and the AI grade, never headline text.
 """
 
+import os
 import re
 import time
 import xml.etree.ElementTree as ET_XML
@@ -23,7 +24,9 @@ from email.utils import parsedate_to_datetime
 
 import requests
 
-SEC_UA = "stock-trading paper-bot research patmccullough67@users.noreply.github.com"
+# SEC asks automated tools to identify themselves with a name and contact email. Set the
+# SEC_CONTACT repo secret (e.g. "Your Name you@example.com") to use your own; the fallback may be refused.
+SEC_UA = os.environ.get("SEC_CONTACT") or "stock-trading paper-bot research patmccullough67@users.noreply.github.com"
 WEB_UA = "Mozilla/5.0 (compatible; stock-trading-paper-bot/1.0; +https://github.com/patmccullough67/stock-trading)"
 OFFERING_FORMS = ("424B", "S-1", "S-3", "F-1", "F-3", "S-1/A", "F-1/A")
 WIRE_FEEDS = [
@@ -112,10 +115,17 @@ def from_yahoo(sym, start, end):
 
 
 def from_google(sym, start, end):
+    time.sleep(2)                          # Google rate-limits quick repeated searches
     name = company_name(sym)
     q = f'"{sym}" stock' + (f' OR "{name}"' if name else "")
-    items = _rss_items("https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
-                       + requests.utils.quote(q))
+    url = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=" + requests.utils.quote(q)
+    try:
+        items = _rss_items(url)
+    except requests.HTTPError as e:
+        if e.response is None or e.response.status_code != 429:
+            raise
+        time.sleep(20)
+        items = _rss_items(url)
     return [i for i in items if i["time"] and _utc(start) <= _utc(i["time"]) <= _utc(end)]
 
 
