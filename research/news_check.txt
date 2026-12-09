@@ -1,0 +1,14 @@
+shadow: sec news error for CODX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 CODX: total 3 {'alpaca': 0, 'sec': 0, 'yahoo': 2, 'google': 1, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=hype/product/up/3
+shadow: sec news error for AVXX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 AVXX: total 0 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 0, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=None/None/None/None
+shadow: sec news error for NUS: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 NUS: total 4 {'alpaca': 0, 'sec': 0, 'yahoo': 1, 'google': 3, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=real/merger/up/4
+shadow: sec news error for GDHG: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 GDHG: total 3 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 3, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=none/none/down/2
+shadow: sec news error for XHG: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 XHG: total 1 {'alpaca': 0, 'sec': 0, 'yahoo': 1, 'google': 0, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=hype/hype/up/3
+shadow: sec news error for STAK: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-08 STAK: total 0 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 0, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=None/None/None/None
+shadow: sec news error for SMX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-08 SMX: total 4 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 4, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=hype/other/down/2
