@@ -2,6 +2,7 @@
 Shadow logging: records extra evidence next to each bot's trades WITHOUT changing them.
 
 What it logs (all in the bot's own log folder):
+  shadow_news_all.csv (from Dec 10; shadow_news.csv before) news + SEC filings from 5 free sources
   shadow_news.csv    For every watchlist stock: how many news headlines appeared since the
                      previous close (up to 9:35 ET), an AI grade of the news (real catalyst vs hype),
                      the catalyst type, expected direction, confidence, and whether the stock was
@@ -77,26 +78,24 @@ def _get(url, headers, params):
     return r.json()
 
 
-def fetch_news(sym, day, headers):
-    """Headlines for the symbol from the previous trading day's close up to 9:35 ET today."""
-    start = _at(_prev_weekday(day), 16, 0)
-    end = _at(day, 9, 35)
-    d = _get(f"{DATA_URL}/v1beta1/news", headers, {
-        "symbols": sym, "start": start.isoformat(), "end": end.isoformat(),
-        "limit": 10, "sort": "desc", "include_content": "false"})
-    return d.get("news", []) or []
+def news_window(day):
+    """From the close two trading days back up to 9:35 ET today (only news the bot could have seen)."""
+    return _at(_prev_weekday(_prev_weekday(day)), 16, 0), _at(day, 9, 35)
 
 
-def ai_grade(sym, items):
+def ai_grade(sym, items, log=print):
     """Ask Claude to grade the news. Returns a dict, or None if no key or no news."""
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key or not items:
         return None
-    lines = "\n".join(f"- {n.get('headline', '')} | {(n.get('summary') or '')[:300]}" for n in items[:8])
+    lines = "\n".join(f"- [{n.get('source', '')}] {n.get('headline', '')} | {(n.get('summary') or '')[:300]}"
+                      for n in items[:12])
     prompt = (
         f"You are grading pre-market news for the stock {sym}, which is moving at today's open.\n"
-        f"Headlines and summaries since the previous close:\n{lines}\n\n"
-        "Reply with ONLY a JSON object with these keys:\n"
+        f"Headlines, press releases and SEC filings since two closes ago:\n{lines}\n\n"
+        "An offering, warrant or shelf filing (424B, S-1, S-3, F-1, F-3) usually means the company is selling "
+        "new shares, which tends to push the price down.\n"
+        "Reply with ONLY a JSON object, no other text, with these keys:\n"
         '  "grade": "real" if a concrete, material catalyst explains a big move, "hype" if the news is '
         'promotional, vague, recycled or immaterial, or "none" if nothing here explains a move;\n'
         f'  "catalyst": one of {json.dumps(CATALYSTS)};\n'
@@ -106,12 +105,21 @@ def ai_grade(sym, items):
     )
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=60, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": AI_MODEL, "max_tokens": 200,
+        json={"model": AI_MODEL, "max_tokens": 400,
               "messages": [{"role": "user", "content": prompt}]})
     r.raise_for_status()
-    text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+    body = r.json()
+    text = "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text")
+    text = re.sub(r"```(?:json)?", "", text)
     m = re.search(r"\{.*\}", text, re.S)
-    out = json.loads(m.group(0)) if m else {}
+    try:
+        out = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        out = None
+    if not isinstance(out, dict) or "grade" not in out:
+        log(f"shadow: AI reply for {sym} not readable (stop={body.get('stop_reason')}, "
+            f"{len(text)} chars, starts {text[:60]!r})")
+        return {"grade": "unreadable", "catalyst": "", "direction": "", "confidence": "", "reason": ""}
     return {
         "grade": str(out.get("grade", ""))[:10],
         "catalyst": out.get("catalyst") if out.get("catalyst") in CATALYSTS else "other",
@@ -122,33 +130,35 @@ def ai_grade(sym, items):
 
 
 def log_news(bot, symbols, day, log_dir, headers, log=print):
-    """Grade the news for each watchlist symbol and append to shadow_news.csv."""
-    header = ["date", "bot", "symbol", "headlines", "ai_grade", "catalyst", "direction",
-              "confidence", "reason", "shortable", "borrow_status"]
+    """Gather free news and filings for each watchlist symbol, grade them, append to shadow_news_all.csv.
+    Stores counts, filing form types and the AI grade only, never headline text."""
+    import news_sources
+    header = ["date", "bot", "symbol", "headlines", "alpaca", "sec", "yahoo", "google", "wires",
+              "sec_forms", "offering_filing", "ai_grade", "catalyst", "direction", "confidence", "reason",
+              "shortable", "borrow_status", "source_errors"]
+    start, end = news_window(day)
     graded = 0
     for sym in symbols:
+        items, counts, forms, errors = news_sources.gather(sym, start, end, headers, DATA_URL, log)
         try:
-            items = fetch_news(sym, day, headers)
-        except Exception as e:
-            log(f"shadow: news error for {sym}: {e}")
-            items = []
-        try:
-            g = ai_grade(sym, items) or {}
-            if g:
+            g = ai_grade(sym, items, log) or {}
+            if g.get("grade") and g["grade"] != "unreadable":
                 graded += 1
         except Exception as e:
-            log(f"shadow: AI grade error for {sym}: {e}")
+            log(f"shadow: AI grade error for {sym}: {type(e).__name__} {str(e)[:80]}")
             g = {}
         try:
             a = _get(f"{PAPER_URL}/v2/assets/{sym}", headers, {})
             shortable, borrow = a.get("shortable", ""), a.get("borrow_status", a.get("easy_to_borrow", ""))
         except Exception:
             shortable, borrow = "", ""
-        _append(log_dir / "shadow_news.csv",
-                [day.strftime("%Y-%m-%d"), bot, sym, len(items), g.get("grade", ""), g.get("catalyst", ""),
-                 g.get("direction", ""), g.get("confidence", ""), g.get("reason", ""), shortable, borrow],
-                header)
-    log(f"shadow: news logged for {len(symbols)} symbol(s), {graded} AI-graded")
+        _append(log_dir / "shadow_news_all.csv",
+                [day.strftime("%Y-%m-%d"), bot, sym, len(items), counts.get("alpaca", 0), counts.get("sec", 0),
+                 counts.get("yahoo", 0), counts.get("google", 0), counts.get("wires", 0), ";".join(forms),
+                 news_sources.is_offering(forms), g.get("grade", ""), g.get("catalyst", ""),
+                 g.get("direction", ""), g.get("confidence", ""), g.get("reason", ""), shortable, borrow,
+                 ";".join(f"{k}:{v}" for k, v in errors.items())], header)
+    log(f"shadow: news logged for {len(symbols)} symbol(s) from 5 free sources, {graded} AI-graded")
 
 
 def save_watchlist(plans, day, log_dir):
