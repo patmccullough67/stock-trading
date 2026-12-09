@@ -1,0 +1,23 @@
+shadow: sec news error for CODX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 CODX: total 3 {'alpaca': 0, 'sec': 0, 'yahoo': 2, 'google': 1, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=hype/product/up/3
+shadow: sec news error for AVXX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 AVXX: total 0 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 0, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=None/None/None/None
+shadow: sec news error for NUS: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 NUS: total 4 {'alpaca': 0, 'sec': 0, 'yahoo': 1, 'google': 3, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=real/merger/up/4
+shadow: sec news error for GDHG: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+shadow: AI reply for GDHG not readable (stop=max_tokens, 0 chars, starts '')
+2026-12-09 GDHG: total 3 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 3, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=unreadable///
+shadow: sec news error for XHG: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-09 XHG: total 1 {'alpaca': 0, 'sec': 0, 'yahoo': 1, 'google': 0, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=hype/hype/up/2
+shadow: sec news error for CRE: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-08 CRE: total 2 {'alpaca': 0, 'sec': 0, 'yahoo': 1, 'google': 1, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=real/earnings/up/4
+shadow: sec news error for TWG: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-08 TWG: total 3 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 3, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=none/none/neutral/3
+shadow: sec news error for STAK: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+shadow: google news error for STAK: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?
+2026-12-08 STAK: total 0 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 0, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError', 'google': 'HTTPError'} ai=None/None/None/None
+shadow: sec news error for USNA: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-08 USNA: total 12 {'alpaca': 1, 'sec': 0, 'yahoo': 2, 'google': 9, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=real/merger/up/4
+shadow: sec news error for SMX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+shadow: AI reply for SMX not readable (stop=max_tokens, 231 chars, starts '{"grade": "none", "catalyst": "none", "direction": "down", "')
+2026-12-08 SMX: total 4 {'alpaca': 0, 'sec': 0, 'yahoo': 0, 'google': 4, 'wires': 0} forms=[] offering=False errors={'sec': 'HTTPError'} ai=unreadable///
