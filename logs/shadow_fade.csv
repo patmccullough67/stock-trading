@@ -9,3 +9,8 @@ date,symbol,prev_close,or_high,or_low,range_pct,entry_time,entry,stop,R,exit,ssr
 2026-12-09,NUS,3.61,5.19,5.06,2.5,,,,,,,True,easy_to_borrow,no breakdown before 10:30
 2026-12-09,GDHG,2.55,3.78,3.54,6.35,09:35,3.53,3.78,2.0,target,False,False,hard_to_borrow,
 2026-12-09,XHG,3.21,4.38,3.91,10.73,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-10,VNDA,4.27,6.0799,5.9,2.96,09:37,5.89,6.0799,2.0,target,False,True,easy_to_borrow,
+2026-12-10,MOBX,1.75,2.2,2.04,7.27,,,,,,,False,hard_to_borrow,stop too far
+2026-12-10,LAES,3.06,3.79,3.42,9.76,,,,,,,False,hard_to_borrow,no breakdown before 10:30
+2026-12-10,CIGL,4.31,5.12,4.37,14.65,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-10,MATW,16.87,20.414,19.6,3.99,09:36,19.59,20.414,-1.0,stop,False,True,easy_to_borrow,

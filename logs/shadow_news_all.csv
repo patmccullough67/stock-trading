@@ -1,0 +1,6 @@
+date,bot,symbol,headlines,alpaca,sec,yahoo,google,wires,sec_forms,offering_filing,ai_grade,catalyst,direction,confidence,reason,shortable,borrow_status,source_errors
+2026-12-10,v1,VNDA,5,1,0,2,2,0,,False,real,merger,up,4,Bausch Health's unsolicited non-binding $7 all-cash takeover proposal explains the 40% jump.,True,easy_to_borrow,sec:HTTPError
+2026-12-10,v1,MOBX,14,2,0,4,9,0,,False,hype,contract,up,2,"Small six-figure orders and a chip study contract; immaterial for an 84% move, likely hype-driven.",False,hard_to_borrow,sec:HTTPError
+2026-12-10,v1,LAES,12,3,0,6,4,0,,False,real,contract,up,4,"Long-term purchase, license and development agreements with Texas Instruments; a concrete contract, though terms are und",False,hard_to_borrow,sec:HTTPError
+2026-12-10,v1,CIGL,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,sec:HTTPError
+2026-12-10,v1,MATW,4,2,0,0,2,0,,False,real,analyst,down,3,Truist cut price target 25% ($24 to $18) while keeping Hold; the 8-K content is unspecified.,True,easy_to_borrow,sec:HTTPError

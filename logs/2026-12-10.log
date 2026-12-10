@@ -1,0 +1,22 @@
+2026-12-10 08:50:44 ET  Start equity $1993.34, peak $2000.00, risk/trade 0.50%
+2026-12-10 09:35:02 ET  Watchlist: VNDA +41% $6.01, MOBX +23% $2.15, LAES +19% $3.64, CIGL +19% $5.12, MATW +17% $19.77
+2026-12-10 09:35:02 ET  VNDA: opening range 5.95-6.07, entry above 6.07
+2026-12-10 09:35:02 ET  MOBX: opening range 2.04-2.18, entry above 2.18
+2026-12-10 09:35:02 ET  LAES: range 9.4% outside 1-7.5%, skipped
+2026-12-10 09:35:02 ET  CIGL: no opening-range bars on IEX, skipped
+2026-12-10 09:35:02 ET  MATW: opening range 19.68-20.23, entry above 20.23
+2026-12-10 09:35:20 ET  ENTRY MOBX: 66 sh near 2.19, stop 2.04, target 2.49, risk $9.90
+2026-12-10 10:01:31 ET  ENTRY MATW: 16 sh near 20.27, stop 19.68, target 21.45, risk $9.44
+2026-12-10 10:01:47 ET  Holding until 11:30 ET time exit (stop/target orders stay live)
+2026-12-10 11:30:02 ET  Time exit: all orders cancelled, positions closed
+2026-12-10 11:30:08 ET  TRADE MATW: 16 sh, in 20.30, out 20.34, P&L $0.64
+2026-12-10 11:30:08 ET  TRADE MOBX: 66 sh, in 2.17, out 2.01, P&L $-10.56
+2026-12-10 11:30:09 ET  DAY DONE: equity $1983.42 (day P&L $-9.92)
+2026-12-10 11:30:09 ET  shadow: sec news error for VNDA: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-10 11:30:15 ET  shadow: sec news error for MOBX: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-10 11:30:20 ET  shadow: sec news error for LAES: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-10 11:30:25 ET  shadow: sec news error for CIGL: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-10 11:30:28 ET  shadow: sec news error for MATW: HTTPError 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.j
+2026-12-10 11:30:32 ET  shadow: news logged for 5 symbol(s) from 5 free sources, 4 AI-graded
+2026-12-10 11:30:34 ET  shadow: overnight session logged for 5 symbol(s)
+2026-12-10 11:47:02 ET  shadow: short-fade study logged for 5 symbol(s)
