@@ -14,3 +14,8 @@ date,symbol,prev_close,or_high,or_low,range_pct,entry_time,entry,stop,R,exit,ssr
 2026-12-10,LAES,3.06,3.79,3.42,9.76,,,,,,,False,hard_to_borrow,no breakdown before 10:30
 2026-12-10,CIGL,4.31,5.12,4.37,14.65,,,,,,,False,hard_to_borrow,range outside 1-10%
 2026-12-10,MATW,16.87,20.414,19.6,3.99,09:36,19.59,20.414,-1.0,stop,False,True,easy_to_borrow,
+2026-12-11,XHG,2.9,4.74,3.64,23.21,,,,,,,False,hard_to_borrow,no opening range
+2026-12-11,YSXT,3.34,4.78,4.18,12.55,,,,,,,False,hard_to_borrow,no opening range
+2026-12-11,NXL,1.74,2.48,1.8601,25.0,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-11,SFIX,2.22,2.94,2.55,13.27,,,,,,,True,easy_to_borrow,range outside 1-10%
+2026-12-11,ARTV,3.93,4.74,4.65,1.9,09:36,4.64,4.74,0.25,11:30,False,True,easy_to_borrow,
