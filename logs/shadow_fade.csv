@@ -19,3 +19,8 @@ date,symbol,prev_close,or_high,or_low,range_pct,entry_time,entry,stop,R,exit,ssr
 2026-12-11,NXL,1.74,2.48,1.8601,25.0,,,,,,,False,hard_to_borrow,range outside 1-10%
 2026-12-11,SFIX,2.22,2.94,2.55,13.27,,,,,,,True,easy_to_borrow,range outside 1-10%
 2026-12-11,ARTV,3.93,4.74,4.65,1.9,09:36,4.64,4.74,0.25,11:30,False,True,easy_to_borrow,
+2026-12-14,MSAI,2.27,4.39,3.81,13.21,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-14,GNLN,1.15,2.13,1.84,13.62,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-14,YMAT,2.12,2.78,2.65,4.68,09:37,2.64,2.78,-1.0,stop,False,False,hard_to_borrow,
+2026-12-14,XLAB,2.08,2.83,2.33,17.67,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-14,DRTSW,1.74,2.15,1.57,26.98,,,,,,,False,hard_to_borrow,range outside 1-10%
