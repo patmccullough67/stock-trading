@@ -24,3 +24,8 @@ date,symbol,prev_close,or_high,or_low,range_pct,entry_time,entry,stop,R,exit,ssr
 2026-12-14,YMAT,2.12,2.78,2.65,4.68,09:37,2.64,2.78,-1.0,stop,False,False,hard_to_borrow,
 2026-12-14,XLAB,2.08,2.83,2.33,17.67,,,,,,,False,hard_to_borrow,range outside 1-10%
 2026-12-14,DRTSW,1.74,2.15,1.57,26.98,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-15,AUUD,1.27,3.35,2.89,13.73,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-15,SPWH,1.39,2.855,2.81,1.58,09:49,2.8,2.855,2.0,target,False,True,easy_to_borrow,
+2026-12-15,PPCB,1.8693,2.62,2.4301,7.25,,,,,,,False,hard_to_borrow,stop too far
+2026-12-15,NWGL,2.14,3.05,2.25,26.23,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-15,ORAC,8.9294,10.82,10.12,6.47,,,,,,,False,hard_to_borrow,no breakdown before 10:30

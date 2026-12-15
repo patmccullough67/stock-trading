@@ -1,0 +1,13 @@
+2026-12-15 09:00:27 ET  Start equity $1983.40, peak $2000.00, risk/trade 0.50%
+2026-12-15 09:35:02 ET  Watchlist: AUUD +158% $3.28, SPWH +104% $2.83, PPCB +33% $2.48, NWGL +26% $2.70, ORAC +21% $10.82
+2026-12-15 09:35:02 ET  AUUD: range 12.7% outside 1-7.5%, skipped
+2026-12-15 09:35:02 ET  SPWH: range 0.9% outside 1-7.5%, skipped
+2026-12-15 09:35:03 ET  PPCB: opening range 2.48-2.62, entry above 2.62
+2026-12-15 09:35:03 ET  NWGL: range 19.6% outside 1-7.5%, skipped
+2026-12-15 09:35:03 ET  ORAC: range 0.0% outside 1-7.5%, skipped
+2026-12-15 09:38:44 ET  ENTRY PPCB: 55 sh near 2.66, stop 2.48, target 3.02, risk $9.90
+2026-12-15 10:30:14 ET  TRADE PPCB: 55 sh, in 2.67, out 2.48, P&L $-10.67
+2026-12-15 10:30:14 ET  DAY DONE: equity $1972.73 (day P&L $-10.67)
+2026-12-15 10:30:38 ET  shadow: news logged for 5 symbol(s) from 5 free sources, 3 AI-graded
+2026-12-15 11:20:02 ET  shadow: overnight session logged for 5 symbol(s)
+2026-12-15 11:47:03 ET  shadow: short-fade study logged for 5 symbol(s)

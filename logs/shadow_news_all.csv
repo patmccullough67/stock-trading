@@ -14,3 +14,8 @@ date,bot,symbol,headlines,alpaca,sec,yahoo,google,wires,sec_forms,offering_filin
 2026-12-14,v1,YMAT,6,2,1,2,3,0,6-K,False,real,other,down,3,Nasdaq public float deficiency notice threatens listing; shares already down 90.9% YTD.,False,hard_to_borrow,
 2026-12-14,v1,XLAB,12,1,3,1,7,0,424B3;8-K;8-K,True,real,contract,up,4,"About $59M three-year GPU compute deals with Fluxion, nearly 4x FY2026 revenue; 424B3 dilution risk.",False,hard_to_borrow,
 2026-12-14,v1,DRTSW,5,0,0,2,3,0,,False,hype,hype,neutral,4,"Only generic quote pages and promotional valuation articles; no concrete, material catalyst for DRTSW.",False,hard_to_borrow,
+2026-12-15,v1,AUUD,8,1,1,1,5,0,S-1/A,True,hype,hype,up,3,Promotional AI-ranch deal via merger partner's subsidiary; no financials; S-1/A dilution risk.,False,hard_to_borrow,
+2026-12-15,v1,SPWH,16,2,3,3,9,0,SC14D9C;SC14D9C;8-K,False,real,merger,up,5,Definitive agreement to be acquired by Great American Outdoors at $3.05/share; shares surged ~93-100% after hours.,True,easy_to_borrow,
+2026-12-15,v1,PPCB,5,0,1,0,4,0,RW,False,hype,hype,neutral,3,"Promotional momentum videos and generic forecasts; the only filing is an RW withdrawal, not a material catalyst.",False,hard_to_borrow,
+2026-12-15,v1,NWGL,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
+2026-12-15,v1,ORAC,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
