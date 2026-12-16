@@ -1,0 +1,13 @@
+2026-12-16 06:22:52 ET  Start equity $1972.71, peak $2000.00, risk/trade 0.50%
+2026-12-16 09:35:01 ET  Watchlist: HCAI +60% $3.94, SKIL +57% $2.79, MB +38% $4.23, NXL +35% $2.12, JBLG +29% $7.80
+2026-12-16 09:35:01 ET  HCAI: opening range 3.77-3.98, entry above 3.98
+2026-12-16 09:35:01 ET  SKIL: range 0.0% outside 1-7.5%, skipped
+2026-12-16 09:35:02 ET  MB: range 0.0% outside 1-7.5%, skipped
+2026-12-16 09:35:02 ET  NXL: range 13.1% outside 1-7.5%, skipped
+2026-12-16 09:35:02 ET  JBLG: no opening-range bars on IEX, skipped
+2026-12-16 09:35:19 ET  ENTRY HCAI: 34 sh near 4.06, stop 3.77, target 4.63, risk $9.69
+2026-12-16 10:30:19 ET  TRADE HCAI: 34 sh, in 3.84, out 3.70, P&L $-4.74
+2026-12-16 10:30:19 ET  DAY DONE: equity $1967.97 (day P&L $-4.74)
+2026-12-16 10:30:44 ET  shadow: news logged for 5 symbol(s) from 5 free sources, 3 AI-graded
+2026-12-16 11:20:01 ET  shadow: overnight session logged for 5 symbol(s)
+2026-12-16 11:47:03 ET  shadow: short-fade study logged for 5 symbol(s)

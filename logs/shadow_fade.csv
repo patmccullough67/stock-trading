@@ -29,3 +29,8 @@ date,symbol,prev_close,or_high,or_low,range_pct,entry_time,entry,stop,R,exit,ssr
 2026-12-15,PPCB,1.8693,2.62,2.4301,7.25,,,,,,,False,hard_to_borrow,stop too far
 2026-12-15,NWGL,2.14,3.05,2.25,26.23,,,,,,,False,hard_to_borrow,range outside 1-10%
 2026-12-15,ORAC,8.9294,10.82,10.12,6.47,,,,,,,False,hard_to_borrow,no breakdown before 10:30
+2026-12-16,HCAI,2.47,4.0799,3.6601,10.29,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-16,SKIL,1.78,2.79,1.99,28.67,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-16,MB,3.06,4.23,3.64,13.95,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-16,NXL,1.57,2.2,1.88,14.55,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-16,JBLG,6.0436,8.87,7.8,12.06,,,,,,,False,hard_to_borrow,range outside 1-10%

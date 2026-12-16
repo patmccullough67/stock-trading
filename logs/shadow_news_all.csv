@@ -19,3 +19,8 @@ date,bot,symbol,headlines,alpaca,sec,yahoo,google,wires,sec_forms,offering_filin
 2026-12-15,v1,PPCB,5,0,1,0,4,0,RW,False,hype,hype,neutral,3,"Promotional momentum videos and generic forecasts; the only filing is an RW withdrawal, not a material catalyst.",False,hard_to_borrow,
 2026-12-15,v1,NWGL,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
 2026-12-15,v1,ORAC,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
+2026-12-16,v1,HCAI,9,0,0,2,7,0,,False,real,contract,up,3,"$27.66M steel supply contract, about 10x H1 revenue; recycled H1 results are secondary.",False,hard_to_borrow,
+2026-12-16,v1,SKIL,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
+2026-12-16,v1,MB,9,2,1,0,6,0,6-K,False,none,none,neutral,3,Only routine AGM director/auditor votes and unrelated tickers; no material catalyst for MB.,False,hard_to_borrow,
+2026-12-16,v1,NXL,10,1,0,2,7,0,,False,hype,hype,up,3,"Promotional company-touted study of an existing device; the peer-reviewed publication is real, but the move looks specul",False,hard_to_borrow,
+2026-12-16,v1,JBLG,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
