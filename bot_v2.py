@@ -341,6 +341,9 @@ def morning():
     if not clock["is_open"] and next_open.date() != today.date():
         log("Market is closed today. Nothing to do.")
         return
+    if now_et() < at(6, 0):
+        print("Started before 6:00 AM ET (a late GitHub run from an earlier day). Nothing to do.")
+        sys.exit(0)
     done_log = LOG_DIR / f"{today:%Y-%m-%d}.log"
     if done_log.exists() and "v2 start equity" in done_log.read_text():
         print("Already ran today (backup start). Nothing to do.")
