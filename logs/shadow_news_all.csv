@@ -24,3 +24,8 @@ date,bot,symbol,headlines,alpaca,sec,yahoo,google,wires,sec_forms,offering_filin
 2026-12-16,v1,MB,9,2,1,0,6,0,6-K,False,none,none,neutral,3,Only routine AGM director/auditor votes and unrelated tickers; no material catalyst for MB.,False,hard_to_borrow,
 2026-12-16,v1,NXL,10,1,0,2,7,0,,False,hype,hype,up,3,"Promotional company-touted study of an existing device; the peer-reviewed publication is real, but the move looks specul",False,hard_to_borrow,
 2026-12-16,v1,JBLG,0,0,0,0,0,0,,False,,,,,,False,hard_to_borrow,
+2026-12-17,v1,OCC,8,1,0,3,6,0,,False,real,earnings,up,3,"Q4 EPS beat by 59% and revenue beat by 6.4%, a concrete material surprise.",True,easy_to_borrow,
+2026-12-17,v1,MEI,17,2,2,4,9,0,8-K;8-K,False,real,merger,up,3,"$100M cash divestiture of Hetronic to Allgon, proceeds to reduce debt; material but size vs. debt unclear.",True,easy_to_borrow,
+2026-12-17,v1,USAX,2,0,0,0,3,0,,False,none,none,neutral,4,Only options contract price-page listings; no company news explaining the move.,False,hard_to_borrow,
+2026-12-17,v1,PPCB,7,0,0,0,7,0,,False,none,none,down,2,Only recycled articles speculating dilution; no filing or concrete catalyst found.,False,hard_to_borrow,
+2026-12-17,v1,USGG,1,0,0,0,1,0,,False,none,none,neutral,4,Only a Yahoo Finance options quote page; no company news explains the move.,False,hard_to_borrow,

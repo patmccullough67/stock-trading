@@ -1,0 +1,15 @@
+2026-12-17 09:00:30 ET  Start equity $1967.95, peak $2000.00, risk/trade 0.50%
+2026-12-17 09:35:02 ET  Watchlist: OCC +48% $11.88, MEI +31% $7.44, USAX +31% $10.13, PPCB +29% $4.68, USGG +28% $7.42
+2026-12-17 09:35:02 ET  OCC: opening range 11.35-12.01, entry above 12.01
+2026-12-17 09:35:02 ET  MEI: opening range 7.22-7.68, entry above 7.68
+2026-12-17 09:35:02 ET  USAX: no opening-range bars on IEX, skipped
+2026-12-17 09:35:03 ET  PPCB: range 15.1% outside 1-7.5%, skipped
+2026-12-17 09:35:03 ET  USGG: no opening-range bars on IEX, skipped
+2026-12-17 09:50:44 ET  ENTRY OCC: 10 sh near 12.26, stop 11.35, target 14.08, risk $9.10
+2026-12-17 10:30:01 ET  Holding until 11:30 ET time exit (stop/target orders stay live)
+2026-12-17 11:30:04 ET  Time exit: all orders cancelled, positions closed
+2026-12-17 11:30:09 ET  TRADE OCC: 10 sh, in 12.43, out 14.11, P&L $16.80
+2026-12-17 11:30:09 ET  DAY DONE: equity $1984.75 (day P&L $16.80)
+2026-12-17 11:30:38 ET  shadow: news logged for 5 symbol(s) from 5 free sources, 5 AI-graded
+2026-12-17 11:30:41 ET  shadow: overnight session logged for 5 symbol(s)
+2026-12-17 11:47:03 ET  shadow: short-fade study logged for 5 symbol(s)

@@ -34,3 +34,8 @@ date,symbol,prev_close,or_high,or_low,range_pct,entry_time,entry,stop,R,exit,ssr
 2026-12-16,MB,3.06,4.23,3.64,13.95,,,,,,,False,hard_to_borrow,range outside 1-10%
 2026-12-16,NXL,1.57,2.2,1.88,14.55,,,,,,,False,hard_to_borrow,range outside 1-10%
 2026-12-16,JBLG,6.0436,8.87,7.8,12.06,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-17,OCC,8.05,12.11,10.8025,10.8,,,,,,,True,easy_to_borrow,range outside 1-10%
+2026-12-17,MEI,5.67,7.75,7,9.68,,,,,,,True,easy_to_borrow,stop too far
+2026-12-17,USAX,7.76,10.13,8.93,11.85,,,,,,,False,hard_to_borrow,range outside 1-10%
+2026-12-17,PPCB,3.63,5.52,4.68,15.22,,,,,,,False,hard_to_borrow,no opening range
+2026-12-17,USGG,5.8,7.4719,6.67,10.73,,,,,,,False,hard_to_borrow,range outside 1-10%
