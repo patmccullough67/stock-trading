@@ -29,3 +29,8 @@ date,bot,symbol,headlines,alpaca,sec,yahoo,google,wires,sec_forms,offering_filin
 2026-12-17,v1,USAX,2,0,0,0,3,0,,False,none,none,neutral,4,Only options contract price-page listings; no company news explaining the move.,False,hard_to_borrow,
 2026-12-17,v1,PPCB,7,0,0,0,7,0,,False,none,none,down,2,Only recycled articles speculating dilution; no filing or concrete catalyst found.,False,hard_to_borrow,
 2026-12-17,v1,USGG,1,0,0,0,1,0,,False,none,none,neutral,4,Only a Yahoo Finance options quote page; no company news explains the move.,False,hard_to_borrow,
+2026-12-18,v1,JUNS,4,0,0,1,3,0,,False,real,merger,down,3,All-stock Vibes acquisition plus $80M private placement signals significant share dilution.,False,hard_to_borrow,
+2026-12-18,v1,TKLF,14,1,1,1,12,0,6-K,False,real,earnings,up,4,H1 revenue up 62.6% and returned to $5.26M net profit; a concrete earnings beat explains the move.,False,hard_to_borrow,
+2026-12-18,v1,DGXX,9,1,0,3,5,0,,False,real,contract,up,4,Five-year $171.6M AI inference contract with $45M customer deposits; concrete and material.,True,easy_to_borrow,
+2026-12-18,v1,MUZ,9,0,0,0,9,0,,False,none,none,neutral,4,Only Yahoo Finance option-contract quote pages; no concrete news explaining any move.,False,hard_to_borrow,
+2026-12-18,v1,TROO,6,1,0,1,4,0,,False,hype,hype,up,2,"Referral and revenue-share deal with undisclosed terms; recycled coverage and momentum articles, not clearly material.",False,hard_to_borrow,

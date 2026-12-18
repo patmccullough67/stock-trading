@@ -1,0 +1,16 @@
+2026-12-18 09:00:36 ET  Start equity $1984.73, peak $2000.00, risk/trade 0.50%
+2026-12-18 09:35:01 ET  Watchlist: JUNS +208% $3.08, TKLF +65% $2.39, DGXX +20% $2.44, MUZ +16% $5.90, TROO +15% $4.02
+2026-12-18 09:35:01 ET  JUNS: range 11.5% outside 1-7.5%, skipped
+2026-12-18 09:35:01 ET  TKLF: range 8.3% outside 1-7.5%, skipped
+2026-12-18 09:35:02 ET  DGXX: opening range 2.29-2.47, entry above 2.47
+2026-12-18 09:35:02 ET  MUZ: opening range 5.85-5.96, entry above 5.96
+2026-12-18 09:35:02 ET  TROO: opening range 3.83-4.07, entry above 4.07
+2026-12-18 09:36:25 ET  DGXX: ran too far past the range (stop 8.0% away), skipped
+2026-12-18 09:36:41 ET  ENTRY MUZ: 76 sh near 5.98, stop 5.85, target 6.24, risk $9.88
+2026-12-18 10:30:15 ET  Holding until 11:30 ET time exit (stop/target orders stay live)
+2026-12-18 11:30:02 ET  Time exit: all orders cancelled, positions closed
+2026-12-18 11:30:08 ET  TRADE MUZ: 76 sh, in 5.98, out 6.24, P&L $19.48
+2026-12-18 11:30:09 ET  DAY DONE: equity $2004.21 (day P&L $19.48)
+2026-12-18 11:30:35 ET  shadow: news logged for 5 symbol(s) from 5 free sources, 5 AI-graded
+2026-12-18 11:30:37 ET  shadow: overnight session logged for 5 symbol(s)
+2026-12-18 11:47:02 ET  shadow: short-fade study logged for 5 symbol(s)
