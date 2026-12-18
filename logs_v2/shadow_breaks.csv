@@ -1,0 +1,5 @@
+date,symbol,first_break,first_break_R,failed_within_15m,second_break,second_break_R
+2026-12-18,CCL,10:19,0.88,True,10:31,0.81
+2026-12-18,BB,09:35,2.43,False,,
+2026-12-18,SNDK,09:35,-1.0,True,09:44,-1.0
+2026-12-18,MUD,09:36,-1.0,True,09:39,-1.0

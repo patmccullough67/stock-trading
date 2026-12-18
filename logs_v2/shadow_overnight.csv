@@ -1,0 +1,5 @@
+date,bot,symbol,prev_close,avg_daily_vol,after_hours_vol,overnight_vol,overnight_vol_pct_of_avg,overnight_high,overnight_low,overnight_last,overnight_move_pct,premarket_vol,open,gap_pct,gap_share_done_overnight,open_vs_overnight_high_pct,open_to_1100_pct,high_to_1100_pct
+2026-12-18,v2,CCL,29.34,16204060,3740805,35691,0.22,29.44,29.25,29.33,-0.03,1799591,30.1,2.59,-0.01,2.24,4.82,5.48
+2026-12-18,v2,BB,11.71,13317181,3333391,127933,0.96,11.51,11.11,11.33,-3.25,975044,11.42,-2.48,1.31,-0.78,17.16,19.28
+2026-12-18,v2,SNDK,96.55,111048009,17280206,2127046,1.92,91.52,89.4232,90.71,-6.05,4735162,89.1,-7.72,0.78,-2.64,-1.68,2.77
+2026-12-18,v2,MUD,9.12,8402196,2026349,1576874,18.77,9.84,9.68,9.72,6.58,1124619,9.83,7.79,0.84,-0.1,2.29,3.54
