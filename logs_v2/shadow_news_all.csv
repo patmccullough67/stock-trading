@@ -1,0 +1,5 @@
+date,bot,symbol,headlines,alpaca,sec,yahoo,google,wires,sec_forms,offering_filing,ai_grade,catalyst,direction,confidence,reason,shortable,borrow_status,source_errors
+2026-12-18,v2,CCL,19,2,1,7,9,0,8-K,False,real,earnings,up,4,"Q4 results beat guidance with record full-year revenue, net yields, and adjusted net income.",True,easy_to_borrow,
+2026-12-18,v2,BB,38,2,1,16,22,0,8-K,False,real,guidance,down,4,"Q3 beat and raised FY outlook, but Q4 revenue guidance missed consensus; shares down 3.5% premarket.",True,easy_to_borrow,
+2026-12-18,v2,SNDK,36,3,0,18,17,0,,False,real,guidance,down,4,Micron's weak revenue outlook drove chip selloff; Wells Fargo cut SNDK target to $100.,True,easy_to_borrow,
+2026-12-18,v2,MUD,2,0,0,0,2,0,,False,none,none,neutral,4,Headlines concern Prism Johnson and generic promotional trading commentary; no material MUD catalyst.,False,hard_to_borrow,
